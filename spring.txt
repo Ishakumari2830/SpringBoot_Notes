@@ -1,0 +1,5617 @@
+🔷 Architecture Types: Monolithic vs Microservices
+1️⃣ Monolithic Architecture
+A single unified codebase where all modules (UI, business logic, database access, etc.) are packaged and deployed together as one application.
+
+🔄 Characteristics:
+➤ Single codebase and build.
+➤ Runs as one process.
+➤ Tight coupling between components.
+➤ Shared database for the whole app.
+
+🔄 Advantages:
+➤ Simple to develop and deploy initially.
+➤ Easy debugging and testing since everything is in one place.
+➤ Performance can be faster due to in-process calls (no network latency).
+
+🔄 Disadvantages:
+➤ Scalability bottleneck → must scale the entire application even if only one module needs resources.
+➤ Hard to maintain and add new features as the codebase grows (becomes a “big ball of mud”).
+➤ Technology lock-in (all parts must use the same stack).
+➤ Fault isolation is poor → one bug can crash the entire system(Single Point of Failure).
+
+🔄 Use Cases:
+➤ Small-scale applications.
+➤ Early-stage startups with limited complexity.
+➤ Systems that won’t require frequent scaling or modularity.
+
+2️⃣ Microservices Architecture(Divide and conquer)
+A collection of small, independent services that work together. Each service focuses on a single business capability and communicates via APIs (HTTP/gRPC, message queues, etc.).
+
+🔄 Characteristics:
+➤ Services are loosely coupled.
+➤ Independent deployment, scaling, and development.
+➤ Each microservice may have its own database (polyglot persistence).
+
+🔄 Advantages:
+➤ Scalability: Scale only the services that need extra resources.
+➤ Flexibility: Different services can use different tech stacks.
+➤ Faster development and deployment cycles (parallel teams working independently).
+➤ Better fault isolation: A failure in one service doesn’t necessarily bring down the whole system.
+
+🔄 Disadvantages:
+➤ Operational complexity → needs service discovery, API gateways, monitoring, logging, distributed tracing.
+➤ Network latency and data consistency issues (distributed system challenges).
+➤ More difficult testing (end-to-end across services).
+➤ Requires strong DevOps culture (CI/CD, containerization, orchestration like Kubernetes).
+
+🔄 Use Cases:
+➤ Large-scale applications (Amazon, Netflix, Uber).
+➤ Systems needing high scalability, flexibility, or frequent updates.
+➤ Teams spread across different domains who want autonomy.
+
+🔄 Comparison
+➤ Deployment: Monolithic → one unit | Microservices → many independent units
+➤ Scalability: Monolithic → entire app | Microservices → per service
+➤ Flexibility: Monolithic → one stack | Microservices → polyglot possible
+➤ Complexity: Monolithic → simple | Microservices → complex (network + ops)
+➤ Best for: Monolithic → small apps | Microservices → large, evolving systems
+
+
+Spring Module :
+1)Spring core
+2) Spring Context
+3) Spring JDBC
+4) Spring ORM
+5) Spring AOP
+6) Spring web MVC
+7) Spring Sceurity
+8) Spring Social
+9) Spring Batch
+10) Spring Data JPA
+11) Spring Rest
+
+🔷 Spring Framework
+Spring Framework is called as Application Development Framework.
+By using spring we can develop end to end enterprise applications.
+It is an open-source framework.
+Spring developed in modular fashion.
+So we can use required modules as per our need.
+
+🔷 Spring Modules
+1️⃣ Spring Core: 
+➤ It is the fundamental module of the Spring framework. 
+➤ It  is all about managing dependencies among the classes with loosely coupling.
+➤ It provides the basic features of the Spring framework:
+    ✔️ Inversion of Control (IoC) 
+    ✔️ Dependency Injection (DI).
+    ✔️ Bean Life cycles
+    ✔️ Bean Scopes
+    ✔️ Autowiring etc..
+
+2️⃣ Spring Context  
+➤ it will deal with configuration req for our spring application
+➤ It is built on top of the Spring Core module.
+➤ It uses the concept of ApplicationContext which is a central interface to provide configuration for an application.
+➤ It provides support for internationalization (i18n), event propagation, resource loading, and application-layer specific contexts such as WebApplicationContext for web applications.
+
+
+3️⃣ Spring JDBC
+➤ It provides a simplified approach to interact with relational databases using JDBC (Java Database Connectivity).
+➤ It handles the creation and release of resources, which helps to avoid common errors such as forgetting to close database connections.
+➤ It provides a JdbcTemplate class that simplifies the execution of SQL queries, updates, and stored procedures.
+
+❌ Problems with JDBC:In java JDBC, developers often have to write a lot of boilerplate code for tasks like opening/closing connections, handling exceptions, and managing transactions. This can lead to repetitive and error-prone code. Spring JDBC addresses these issues by providing a higher-level abstraction that simplifies database interactions.
+in Java JDBC we need to write boiler plate code 
+=> Load driver
+=> Get Connection
+=> Create createStatement
+=> executeQuery
+=> close Connection
+
+but using spring JDBC we can directly executeQuery the remaining part Spring JDBC will take care
+
+
+
+4️⃣ Spring AOP (Aspect Oriented Programming)
+➤ used to separate primary business logic and secondary  logic , some secondary logic are : 
+Security, Logging, Auditing , Exception handling
+➤ It provides support for aspect-oriented programming, allowing the separation of cross-cutting concerns or secondary logic (like logging, security, and transaction management) from the main business logic.
+Example: Security, Logging, Transaction, Exception Handling etc..
+
+❌ Problems with AOP: If we combine business logic and cross-cutting concerns in the same class, it can lead to code that is hard to read and maintain. AOP helps to separate these concerns, making the code cleaner and more modular.
+
+
+5️⃣ Spring Web MVC
+used to develop both web and distributed application
+web application(C2B) => gmail.com , fb.com 
+distributed application(B2B) / web services or RESTful service => IRCTC--MakeMyTrip
+➤ It provides a set of tools for building web applications and Distributed Applications using the Model-View-Controller (MVC) architectural pattern.
+    ✔️  Applications: Applications which are developed using web technologies like HTML, CSS, JavaScript etc.. and run on web browsers.For Example: Gmail, Facebook, Amazon etc..
+    ✔️ Distributed Applications: Applications which are developed in a distributed environment. For Example: IRCTC communicates with MakeMyTrip, Paytm etc.. to book tickets.
+➤ It supports RESTful web services and provides features like data binding, validation, and view resolution.
+
+
+6️⃣ Spring ORM
+➤ It provides integration with popular Object-Relational Mapping (ORM) frameworks like Hibernate, JPA (Java Persistence API), and MyBatis.
+➤ It simplifies the configuration and management of ORM frameworks, allowing developers to focus on writing business logic rather than boilerplate code. 
+
+Note: JDBC will represent data in text format whereases ORM will represent data in object format.
+
+7️⃣ Spring security
+➤ It provides a comprehensive security framework for Java applications, including authentication, authorization, and protection against common security threats.
+➤ It supports various authentication mechanisms, including form-based login, HTTP Basic authentication, and OAuth2.0 and with JWT(Json Web Tokens)
+diif between authentication and authorization?
+🧠 1️⃣ Authentication → "Who are you?"
+
+Authentication means verifying the identity of a user or system.
+It’s about proving you are who you claim to be.
+✅ Example:
+When you log in with:
+Username + Password
+OTP (One-Time Password)
+Fingerprint / Face ID
+Google Sign-In
+That’s authentication — the system checks your credentials to confirm your identity.
+
+🔐 2️⃣ Authorization → "What are you allowed to do?"
+Authorization happens after authentication.
+It’s about deciding what actions or resources a verified user can access.
+✅ Example:
+You log into your banking app (✅ authenticated)
+But you can only view your own account, not others’ (🔒 authorized access)
+So even though you are a valid user, your permissions decide what you can do.
+
+In Spring Security:
+
+Authentication → Handled by:
+UserDetailsService
+AuthenticationManager
+AuthenticationProvider
+
+Authorization → Handled by:
+@PreAuthorize, @Secured, @RolesAllowed
+HTTP security rules like:
+http.authorizeHttpRequests()
+    .requestMatchers("/admin/**").hasRole("ADMIN")
+    .anyRequest().authenticated();
+
+
+8️⃣ Spring Social
+Spring Social was a Spring Framework project that provided a way to connect your Spring applications with social media APIs such as:
+Facebook
+Twitter
+LinkedIn
+GitHub
+It allowed you to easily authenticate users using their social media accounts (OAuth1 or OAuth2) and access their profile data or perform API operations
+
+
+Note : 🧱 Spring Social is deprecated.
+9️⃣ Spring Batch(bulk operation)
+
+eg : Reading data from excel and store it into db
+     Send monthly statement to customer in email
+     send reminder to customers as Bulk SMS
+
+➤ It provides support for batch processing, allowing the execution of large volumes of data in a reliable and efficient manner.
+➤ It provides features like chunk-based processing, transaction management, and job scheduling.
+➤ It simplifies the development of batch applications, making it easier to handle complex data processing tasks.
+
+
+
+1️⃣0️⃣ Spring Test
+➤ It provides tools for testing Spring applications, including unit tests, integration tests, and end-to-end tests.
+➤ It supports various testing frameworks like JUnit, Mockito, and TestNG.
+
+
+1️⃣1️⃣ Spring Cloud
+➤ It provides tools for building cloud-native applications, including service discovery, load balancing, and distributed configuration management.
+➤ It simplifies the development of microservices-based architectures, making it easier to build and deploy scalable and resilient applications.
+ provide common tools to quickly build distributed system
+ provide api gateway to have single entry point for all api
+ provide service registry to register microservice
+ provide load balancer to balance load of our application
+ provide monitoring policy 
+ provide Circuit Breaker(Fault )
+➤ It provides monitoring facilities, circuit breakers, and retry mechanisms to handle failures gracefully. 
+➤ Distributed Messaging: It supports various messaging systems like RabbitMQ, Kafka, and ActiveMQ, allowing microservices to communicate asynchronously.
+➤ Routing and Load Balancing: It provides tools for routing requests to different microservices and load balancing traffic to ensure high availability and performance.
+
+👉 Spring is a flexible framework. It will not force to use all the modules. Based on requirements we can pickup particular modules and we can use it.
+👉 Spring is a versatile framework(Easily it can be integerated with other frameworks).
+
+
+Lec : 4,class -5
+
+Spring Core :
+Spring core module is all about managing dependencies among the class with loosely coupling
+In project we will develop serveral classes. All those classes we can catergorize into 3 types:
+   📝 1.POJO (Plain Old Java Object) Classes: These classes will contain only properties and their getters and setters(ordinary java class).
+   Any Java class which can be compiled using only JDK software is called as pojo class
+ eg1.  class Demo{//valid POJO
+    int id ;
+    String name;
+   }
+
+  eg2. class Demo2 extends Thread{ // valid pojo 
+     int id;
+     String name;
+   }  //bcs thread is from lang package that can be compiled using JDK
+
+ eg3.  class Demo implements Runnable{ //valid POJO
+    //run method
+   }
+
+eg4. class demo implements Servlet{ //NOT POJO
+    // run method
+} As servlet is not part of jdk , its part of JEE
+
+    📝 2.Java Bean Classes: Any class that follows bean specification rules.
+    🔄 Rules of bean specification:
+        👉 It should have a public no-argument constructor/zero param constructor.
+        👉 Properties should be private with public getters and setters.
+        👉 It should be serializable (implements Serializable interface).
+        ⚡ Notes: 
+            1️⃣ All Java Beans are POJOs but all POJOs are not Jav a Beans.
+            2️⃣ Bean classes are used to write business logic and to store and retrieve data.
+
+    📝 3.Component Classes: Java class which contains business Classes logic and annotated with @Component annotation.
+    eg : Controller , Service, DAO classes
+        👉 It is a special type of bean class.
+        👉 It is used to define various layers of an application like Controller, Service, Repository etc..
+        👉 Controller classes will have logic to deal with request and response.
+        👉 Service classes will have business logic of our
+        project. eg : Generate OTP , Send OTP , Send Email , Encrypt & Decrypt PWD etc 
+        👉 DAO classes will contain the logic to communicate with database.
+        eg : for creating record , updating , deleting etc
+
+
+👉 Spring is a flexible framework. It will not force to use all the modules. Based on requirements we can pickup particular modules and we can use it.
+👉 Spring is a versatile framework(Easily it can be integerated with other frameworks).
+
+🔷 Work Flow of Spring Framework
+➤ Developer will write the code using POJO classes, Bean classes and Component classes.
+➤ Spring Container will create the objects of POJO classes, Bean classes and Component classes.
+
+🔄 In a project multiple classes will be dependent on each other.
+✅ For Example:
+➤ Controller class is dependent on Service class.
+➤ Service class is dependent on DAO class.
+➤ DAO class is dependent on Database.
+
+🔄 In Java one class can communicate with another class in 2 ways:
+1. Inheritance(Is-A Relationship)
+2. Composition or Object Reference(Has-A Relationship)
+
+eg : Car class {
+     drive();
+}
+engine class {
+    start();
+}
+How many ways car class can call engine class start method ?
+either car should extend from engine or car should create object of engine class
+1. car extends engine{ --> is a relation
+    start();
+} --> tightly coupled and thats the issue with it , as if there is another class to have relation with car it can't 
+2. Create Object --> has a relation
+   Engine eng = new Engine();
+   eng.start(); -->it has also problem as suppose if engine have some param by changing constructor of engine , compilation failed . so not recommended
+
+Above both the approch have tightly coupling so to make it loosely couple , we will use spring core --> Dependency Injection
+
+//Java Project : App1
+
+class Engine{
+   public int start(){
+    //logic
+
+    return 1;
+   }
+}
+
+
+class Car extends Engine{
+    public void drive(){
+
+        //start the engine
+        int start = super.start();
+        if(start >= 1){
+            system.out.println("journey started);
+        }
+        //start the journey
+    }
+}
+
+Main.class
+package com.Isha;
+
+public class Main {
+	
+	public static void main(String[] args) {
+		Car car = new Car();
+		car.drive();
+	}
+  
+}   
+this is not the recommended way to develop class bcs it is tightly coupled..car is tightly coupled with engine
+
+
+//Has a relation -- object creation
+
+Engine class
+
+package com.Isha;
+
+public class Engine {
+	
+  public int start() {
+	  //logic
+	  return 1;
+  }
+}
+//but problem is as soon as i made contructor with arg , it will show error , as it is also tightly coupled
+
+
+car class
+package com.Isha;
+
+public class Car {
+     public void drive() {
+    	 //start the engine
+    	 Engine engine = new Engine();
+    	 int start = engine.start();
+    	 if(start >=1) {
+    		 System.out.println("Journey Started");
+    		 
+    	 }
+     }
+}
+
+
+Always we need to develop our class with loosely coupling 
+
+loosely coupling means without creating object and without inheritng properties we should be able to access one class methods another class
+if we make any changes in egine class then car class should not be effected.
+
+
+### to develop classes with lossely coupling we need to use interface###
+ 
+using interface
+
+package com.Isha;
+
+public class ICar {
+	private IEngine eng ;
+	
+	public ICar(IEngine eng) {
+		this.eng = eng;
+	}
+	
+	public void drive() {
+		int start = eng.start(); //NPE
+		if(start >= 1) {
+			System.out.println("Journey Started");
+		} else {
+			System.out.println("Engine Problem");
+		}
+	}
+
+}
+
+//Interface IEngine
+package com.Isha;
+
+public interface IEngine {
+   public int start();
+}
+
+
+//class DeiselEngine
+package com.Isha;
+
+public class DeiselEngine implements IEngine {
+
+	@Override
+	public int start() {
+		// TODO Auto-generated method stub
+		System.out.println("Deisel Engine created..");
+		return 0;
+	}
+
+}
+
+//class PetrolEngine
+package com.Isha;
+
+public class PetrolEngine implements IEngine {
+
+	@Override
+	public int start() {
+		// TODO Auto-generated method stub
+	  System.out.print("Petrol Engine STarted..");
+		return 1;
+	}
+
+}
+//class Main
+package com.Isha;
+
+public class Main {
+	
+	public static void main(String[] args) {
+//		Car car = new Car();
+//		car.drive();
+		
+	ICar car = new ICar(new PetrolEngine());
+	car.drive();
+	}
+  
+}
+
+ 1. List l = new ArrayList();//valid 
+  //valid because List is interface and ArrayList is class here storing ArrayList object in List
+
+  2. List l = new LinkedList(); //valid
+  3. List l = new Vector(); //valid
+
+  therefore , 
+  IEngine eng = new DeiselEngine();
+  IEngine eng = new PetrolEngine();
+  
+
+
+                  lec - 7
+
+
+Dependency Injetcion ?
+
+  process of injecting one class object into another class object
+ we can perform Dependency Injection in 3 ways
+ 1. Constructor Injection
+ 2. Setter Injection        
+ 3. Field Injection     
+
+
+//Setter Injection means we will inject one class object into another class using setter method
+  package com.Isha;
+
+public class ICar { //car is target class
+	private IEngine eng ;//eng is dependent obj for target class
+	
+	
+	//setter Injection
+	public void setEng(IEngine eng) {
+		this.eng = eng;
+	}
+	
+//	public ICar(IEngine eng) {
+//		this.eng = eng;
+//	}
+	
+	public void drive() {
+		int start = eng.start(); //NPE
+		if(start >= 1) {
+			System.out.println("Journey Started");
+		} else {
+			System.out.println("Engine Problem");
+		}
+	}
+
+}
+
+In the obove program 'ICar' class is dependent on 'IEngine' Object that means 'IEngine' class object should be injected into 'ICar' class 
+Car is dependent on Engine
+
+
+//Inside Main class
+package com.Isha;
+
+public class Main {
+	
+	public static void main(String[] args) {
+//		Car car = new Car();
+//		car.drive();
+	//creating target Object	
+	ICar car = new ICar();
+	
+	//Injecting dependent object into tagrte through setter
+	car.setEng(new PetrolEngine());
+	
+	car.drive();
+  
+}
+}
+
+///Using Constructor Injection
+Constructor Injection means, injecting dependent object into target class through constructor.
+
+//ICar Class
+package com.Isha;
+
+public class ICar { //car is target class
+	private IEngine eng ;//eng is dependent obj for target class
+	
+	
+\
+	public ICar(IEngine eng) { //constructor Injection
+		this.eng = eng;
+	}
+	
+	public void drive() {
+		int start = eng.start(); //NPE
+		if(start >= 1) {
+			System.out.println("Journey Started");
+		} else {
+			System.out.println("Engine Problem");
+		}
+	}
+
+}
+
+//Main Class
+package com.Isha;
+
+public class Main {
+	
+	public static void main(String[] args) {
+    ICar car = new ICar(new DeiselEngine());
+	car.drive();
+	
+	
+  
+}
+}
+
+Note : if we apply simulatenously constructor injection and setter injection for single variable then constructor injection will be applied first then setter injection will be applied(because always constructor injection will be applied first as it will be constructor) and setter injection will Override constructor Injection.
+
+
+//feild Injection
+
+ means injecting depending object into target class using target class  variable.
+
+
+//ICar class
+ package com.Isha;
+
+public class ICar { //car is target class
+	private IEngine eng ;//eng is dependent obj for target class
+	
+	
+
+	public void drive() {
+		int start = eng.start(); //NPE
+		if(start >= 1) {
+			System.out.println("Journey Started");
+		} else {
+			System.out.println("Engine Problem");
+		}
+	}
+
+}
+
+
+//in the main class
+public class Main {
+    public static void main(String[] args) throws Exception {
+        ➤ Loads Car class dynamically using its name (string).
+        ➤ We don’t user new Car() directly.
+        Class<?> clazz = Class.forName("in.ankur.reflection.Car");
+
+        ➤ Creates a Car object at runtime without using new Car().
+        Object object = clazz.getDeclaredConstructor().newInstance();
+        Car carObj = (Car) object;
+
+        ➤ Gets a reference to the private field engine.
+        Field engineField = clazz.getDeclaredField("engine");
+
+        ➤ Bypasses Java’s access modifier restrictions (private → accessible).
+        engineField.setAccessible(true);  // break encapsulation
+
+        ➤ Injects a PetrolEngine object into Car’s private engine field.
+        engineField.set(carObj, new PetrolEngine());
+
+        ➤ Now Car uses the injected engine to perform its logic.
+        carObj.drive();
+    }
+}
+
+
+#####IOC Container####
+
+Inversion of Control (IoC)
+-> IoC is responsible for Dependency Injection in Spring Application.
+->Dependency Injection means creating and injecting dependent bean object into target bean Classes.
+-> IoC container will manage life cycle(creation and destruction) of Spring Beans.
+
+Note : IoC Container is also called as Spring Container
+Note : we need to provide "Java Classes + Bean configuration" as input for IOC then IoC will perform DI and produce Spring Beans which are ready to use.
+
+What is Spring Bean ? 
+Any Java Classwhose life cycle  is managed by IoC container is called as Spring Bean.
+
+IoC will take input from java classes and Bean configuration and as a result produce Spring Beans which are ready to use.
+note : bean and spring bean are same
+
+we can represent java classes as Spring Beans in 2 ways
+1.XML approach --> outdated for springBoot
+
+eg : <bean id="car" class="com.Isha.ICar">
+2.Annotation approach(recommended)
+  eg : @component("car"), @Service , @Controller , @Repository etc...
+
+Note : in spring , we can use both xml and annotation approach. but in springBoot we can use only annotation approach.
+## How to start IoC COntainer in Spring ? ###
+
+1.BeanFactory(outdated)
+2.ApplicationContext(recommended)
+these are interfaces
+
+  eg : ApplicationContext context = new ClassPathXmlApplicationContext(String configFilePath);
+
+  Note : Bean configuration contain Bean definition and Bean dependencies.
+(target class , dependent class , Dependency Injection type )
+
+Note : when IoC container is Started it will read bean definition from Bean configuration file and it will perform DI.
+
+
+###developing first program using spring core ####
+
+pre-requesities : JDK ,STS IDE,
+
+1) create Maven Project in IDE
+2) add spring core dependency in pom.xml(www.mvnrepository.com)
+3) create required java classes(
+    eg : IEngine , PetrolEngine , DeiselEngine , ICar
+)
+4) create Bean configuration file and configure Bean ddefinition
+5) create Main class and start IoC Container to test the application
+
+inside resource , beans.xml 
+
+<?xml version="1.0" encoding="UTF-8" ?>
+<beans xmlns="http://www.springframework.org/schema/beans"
+    xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+    xsi:schemaLocation="http://www.springframework.org/schema/beans
+    http://www.springframework.org/schema/beans/spring-beans.xsd">
+
+<!--    Bean Configuration file-->
+    <bean id="petrolEng" class="com.Isha.beans.PetrolEngine"/>
+    <bean id="dieselEng" class="com.Isha.beans.DieselEngine"/>
+    <bean id="car" class="com.Isha.beans.Car">
+<!--        di using Ioc -->
+        <property name="engine" ref="petrolEng"/>
+  ✅<!--    property tag represent setter injection-->
+  ✅<!--        constructor-arg tag represent constructor injection-->
+        <constructor-arg ref="dieselEng"/>
+    </bean>
+</beans>
+
+App.java
+package com.Isha.main;
+
+import org.springframework.context.ApplicationContext;
+import org.springframework.context.support.ClassPathXmlApplicationContext;
+
+public class App {
+    public static void main(String[] args) {
+        // Start IoC container
+        ApplicationContext context = new ClassPathXmlApplicationContext("Beans.xml");
+        System.out.println("Spring container started!");
+    }
+}
+
+
+
+lec -8
+
+BeanFactory is Lazy loading , it need .get to create object while ApplicationContext is eager loading.
+
+
+diff between BeanFactory and ApplicationContext
+
+->BeanFactory Interface having - XmlBeanFactory as implementation class
+->ApplicationContext Interface having - ClassPathXmlApplicationContext as implementation class
+
+->BeanFactory will follows lazy loading that means when we need object we need to call get method
+->ApplicationContext will follows eager loading for singleton Beans , for prototyope Beans it will follows lazy loading.
+
+Spring bean default scope is singleton
+
+Eager loading means creating object for spring bean when IoC container is started.
+Lazy loading means creating object for spring bean when we need it by calling getBean() method.
+
+XMLbeanFactory is deprecated that menas it may not availabile in future version in spring 
+it is recommended to create IoC container using ApplicationContext.
+
+
+##########
+How to differentiate setter injection and constructor injection in bean config file?
+
+<property/> tag represent setter injection
+<constructor-arg/> tag represent constructor injection
+
+note : when we perform both SI and CI then SI will override CI value.
+
+
+bean Scopes
+default scope is singleton
+1. singleton- default basis
+2. prototype-On demand basis
+3. request
+4. session
+5. global session
+
+lec -10
+
+bean scopes : scope represent how many objects should be create for a spring Bean
+-> in Spring framework we have below scopes 
+
+1) singleton <-> default
+2) prototype
+3) request
+4) session
+5) global session
+
+   
+singleton scope -> only one object will be created for a class in IoC Container
+prototype scope -> evertime new Object will be created.
+
+.getBean() method will return object of singleton scope(will return same hashcode) by default., use to get the bean object of the container.
+-> to change the scope of a bean we need to use attributr scope = 'scopeName' in bean definition. 
+<bean id="car" class="com.Isha.ICar" scope="singleton|prototype | request | session | globalSession">
+and as a result scope of bean will be changed. and hence hashcode will be different.
+
+
+Note : request and session scopes are related to spring web application development(MVC Module).
+
+why spring bean is bydefault singleton?
+-> to save memory of JVM spring team made singleton as default scope for spring beans.
+
+eg : Rest Controller ,Controller, Service, DAO classes are bydefault singleton.
+
+eg : TicketGenerator class is used to generate new Ticket for every customer
+TicketGenerator ---> Singleton bean
+Ticket --> prototype bean
+
+
+Autowiring: 
+ we can inject dependent bean into target bean in 2 ways
+
+ 1 ) Manual wiring
+ 2) Autowiring
+
+ Manual wiring means programmer will write code to inject dependent bean into target bean using <property/> tag or constructor-arg tag .
+
+ 
+ eg :
+
+   
+  <bean id="car" class="com.Isha.ICar">
+  <property name="engine" ref="petrolEng"/> or <constructor-arg ref="dieselEng"/> , using ref attribute
+
+
+ Autowiring means IoC container will identify dependent bean and inject it into target bean /object(no need to use any ref attribute in bean configuration file ).
+
+ autowiring will work based on below nodes :
+  1) byType
+  2) byName
+  3) byConstructor
+  4) no mode
+
+  Note : Autowiring will not work by default , we have to enable autowiring on target bean like below
+
+  eg : <bean id = "id" class = pkg.className" autowire="byName|byType|byConstructor|no" />
+
+  byname means Ioc will identify dependent object based on bean id or bean name.
+  byType means Ioc will identify dependent object based on dataType of dependent object .
+  byConstructor means Ioc will identify dependent object based on constructor.
+  no means Ioc will not identify dependent object.
+
+  only one bean can declare with one id
+
+  eg : <bean id="eng" class="com.Isha.beans.DeiselEngine"  />
+  eg : <bean id="eng" class="com.Isha.beans.DeiselEngine"  />
+  eg : <bean id="car" class="com.Isha.ICar" autowire="byName" />
+ this will show exception , use one as eng1 , and another as eng2
+
+
+package com.Isha;
+
+public class ICar { //car is target class
+	private IEngine eng ;//eng is dependent obj for target class
+	
+	
+
+    public void setEng(IEngine eng) {
+        this.eng = eng;
+    }
+	
+	public void drive() {
+		int start = eng.start(); //NPE
+		if(start >= 1) {
+			System.out.println("Journey Started");
+		} else {
+			System.out.println("Engine Problem");
+		}
+	}
+
+}
+
+<?xml version="1.0" encoding="UTF-8" ?>
+<beans xmlns="http://www.springframework.org/schema/beans"
+    xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+    xsi:schemaLocation="http://www.springframework.org/schema/beans
+    http://www.springframework.org/schema/beans/spring-beans.xsd">
+
+<!--    Bean Configuration file-->
+    <bean id="eng1" class="com.Isha.beans.PetrolEngine"/>
+    <bean id="eng" class="com.Isha.beans.DieselEngine"/>
+    <bean id="car" class="com.Isha.beans.Car" autowire = "byName" />
+
+</beans>
+
+Note : in the above example car class variable name is matched with 'DeiselEngine' bean id hence DieselEngine obj will be injected into Car.
+
+
+byType:
+means IoC will identify dependent bean object based on data type of the variable in target class 
+
+ <bean id="eng1" class="com.Isha.beans.PetrolEngine"/>
+    <bean id="eng" class="com.Isha.beans.DieselEngine"/>
+    <bean id="car" class="com.Isha.beans.Car" autowire = "byType" />
+
+    here there is ambiguity problem as we have given byType , it will checks datattype which is IEngine and for IEngine two implementation is availabile eng1, and eng  so which one to be inject will be confusion for that we will use "autowire-candidates" attribute as true for which i want to run and for that i dont want to run , make it false.
+
+    <bean id="eng1" class="com.Isha.beans.PetrolEngine" autowire-candidates="false"/>
+    <bean id="eng" class="com.Isha.beans.DieselEngine" autowire-candidates="true"/> ###will inject
+    <bean id="car" class="com.Isha.beans.Car" autowire = "byType" />
+
+
+ constructor:
+ it is used to perform autowirring by calling target class constructor.
+ when we want to perform constructor injection we will use autowire = "constructor" attribute
+
+ <bean id="eng1" class="com.Isha.beans.PetrolEngine" />
+    <bean id="eng" class="com.Isha.beans.DieselEngine" /> 
+    <bean id="car" class="com.Isha.beans.Car" autowire = "constructor" />
+
+public class ICar { //car is target class
+	private IEngine eng ;//eng is dependent obj for target class
+	
+	
+
+    public ICar(IEngine eng) {//constructor injection
+        this.eng = eng;
+    }
+	
+	public void drive() {
+		int start = eng.start(); //NPE
+		if(start >= 1) {
+			System.out.println("Journey Started");
+		} else {
+			System.out.println("Engine Problem");
+		}
+	}
+
+}
+
+Note : Autowiring is only possible for refernce type not for primitive type.
+
+Bean Lifecycle Methods(XML ,Programmatic and Annotation approach)
+
+Spring ANnotation :
+ Annotation ==> represent meta data
+
+==> Introduced in java 1.5 v
+=> Annotation are alternate for xml configuration
+=> In springframework we have several annotation
+
+1 @Configuration: to represent java class as Configuration class
+2) @ComponenScan : to identify spring bean classes availabile in project
+3)@Component : to represent java class as spring bean
+4) @Service : to represent java class as spring bean(business logic)
+6) @Repository : to represent java class as spring bean(persistence layer)
+@Scope : to represent bean scope
+@Autowired : to perform dependency injection.(injecting dependent object into target class)
+@Qualifier : to perform autowiring based on ByName
+@Primary : to represent primary bean for autowiring
+@Bean : to call the method which return bean object
+
+
+
+first create one class - AppConfig.java(annotation : @Configuration, @ComponentScan)
+and cretae multiple class with @COmponennt , Repository , @Service
+inside main : 
+ApplicationContext context = new AnnotationConfigApplicationContext(AppConfig.class);
+context.close(); -- will create all the object of all the class(in the same package)
+which are represented as spring bean(using annotation)
+inorder to create obj of class of other packege , use basepackage
+
+@ComponentScan(basepackage = {"com.isha" , "in.isha}) , now willscan all the pascakge which start from com.isha
+//cna also give multiple base package
+//it will scan all the class(spring bean) which are annotated with @Component , @Repository , @Service
+
+@Bean is only annottation which is method level , when u want IoC to call a method use @Bean
+@Bean will be use when you dont wan to Ioc cretae obj for your method , you will create it and IoC will call it
+
+and when will get the hashcode , will have same hashcode as it is singleton
+Motor m1 = context.getBean("motor",Motor.class);
+Motor m2 = context.getBean("motor",Motor.class);
+m1.hashcode==m2.hashcode; //true
+to change it , use @Scope("prototype") above class Motor and then hashcode will be diff bcs , bydefault  it is singleton
+
+
+@Autowired is used for field Injection
+@Autowired is used for constructor Injection
+@Autowired is used for setter Injection
+
+
+lec - 14
+
+###############################################
+Spring Boot
+################################################
+
+springBoot is one approach to develop spring based application with less congifuration.
+Srping Boot = Spring Framework - XML configuration
+
+Spring Boot is not replacement for spring framework . boot developed on top of spring framework.
+
+note : All Spring framework concept can be use in spring boot.
+
+adv :
+1) less Configuration
+2) Pom Starters
+ eg : web-starter , jpa-starter, security -starter , mail-starter etc..
+
+3)  AutoConfiguration
+4) Embedded servers(Tomcat , jetty , Netty  )
+5) Actuators(Production ready features)- what is the heap capacity , how much memory will be used 
+
+
+springboot makes it easy to create standalone , production grade spring based application that you can just run.
+
+springboot 1.0 released in2014
+
+java 17 is mandatory to work with spring boot
+
+
+SpringBoot APplicaiton creation
+we can create in 2 ways:
+1) using initilizer website(start.spring.io)
+2) Spring starter project
+
+
+build tool : Maven/gradle
+language : Java /groovy / kotlin
+groupId : represent company name /project name
+eg : com.Isha
+artifactId : represent project name/module name
+eg : MyFirstProject/UserManagementApp/ TicketBookingApp
+version : represent version of project
+  0.0.1-SNAPSHOT
+  SNAPSHOT : project under development
+  release/FINAL -PROJECT Development completed
+
+  packageName : represent base package in the project
+
+
+  springbootAPPlication folder structure
+   =========================================
+   src/main/java/ : to keep our project source code
+     - APplication.java == start class of spring boot(main class)
+   src/main/resources => to keep project configuration file 
+     -application.properties /yml
+    src/test/java/ : to keep junit code(unit testing)
+      -APplicaitonTest.java
+   src/test/resources  : unit testing realted config file goes here
+   Maven dependencies : Downloaded jars will be available here
+   pom.xml : Maven Configuration file(dependencies)
+   
+
+Springboot start class 
+======================
+@SpringBootApplication : to represent java class as spring boot application
+public class Application {
+    public static void main(String[] args) {
+        SpringApplication.run(Application.class, args);
+    }
+}
+==> entrypoint for boot application execution 
+
+@SpringBootApplication annotation is equal to 3 annotation :
+@SpringBootConfiguration
+@ComponentScan
+@EnableAutoConfiguration
+
+SpringBoot start class will act as a configuration class bcs of @SpringBootConfiguration annotation
+
+=> in springboot auto configuration feature will be availablle because of @EnableAutoConfiguration.
+
+ComponentScan will be performed in springboot bcs of @COnmponentScan annotation.
+
+Note : Package Naming convention will play very imp role in component scan 
+basepackage : com.isha
+               com.isha.user //valid
+               com.isha.user.controller //valid
+               com.isha.user.service //valid
+               com.isha.user.repository //valid
+
+               in.isha.util //invalid
+
+==============
+SpringApplication.run() method 
+===============
+=> springBoot start class main method will call SpringApplication.run() method
+SpringApplication.run() is entry point for boot application execution. this run() method will return reference of IoC.
+return type of run is : ConfigurableApplicationCOntext
+            
+
+lec 16
+
+run method return type is ConfigurableApplicationCOntext and inside run method it return run(new class<?> []{primary source}, args); and that run methods return type is agan ConfigurableApplicationCOntext which return new SpringApplication(primary source).run(args);
+
+SpringApplication constructor parameter is :
+1) Class<?>[] primarySources
+which is caalling its own construcotr ehre it passing rresource loader 
+
+here there is line which tells whihc type of app is running :
+this.webApplicationType = WebApplicationType.deduceFromClassPath();
+and this method deduceFromClassPath is used to identify which typer of application we have createdn , just web application from pom.xml
+standalone app->  dependency: spring-boot-starter, class name will be : "AnnotationConfigApplicationContext which will start IoC container
+webapp ->  dependency: spring-boot-starter-web
+bydefault : tomcat server will be used and class name will be : ANnotationConfigWebServerApplicationContext to start IoC
+
+reactive application ->  dependency: spring-boot-starter-webflux 
+bydefault : netty server will be used and class name will be : ANnotationConfigReactiveWebServerApplicationContext to start IoC
+
+
+if i add all 3 dependency then class name will be : 
+ANnotationConfigWebServerApplicationContext
+
+now base don type of our application it will start IoC container
+  
+
+to off the banner :
+spring.main.banner-mode = off
+
+createApplicationCOntetst() will call the IoC container according to dependency and thern will set all the context , bootstrap
+
+callRunners : are used to execute the code only one time when the boot application is executed
+
+spring boot banner is having 3 modes 
+1) off 
+2) log
+3) Console(quiet)
+
+we can set banner mode in application.properties 
+spring.main.banner-mode = off
+
+customize banner :
+ create banner.txt in resourse file
+ website link : https://patorjk.com/software/taag/#p=display&f=Graffiti&t=I+s+h+a++V+e+r+m+a&x=none&v=4&h=4&w=80&we=false
+  create any name and paste it into banner.txt
+spring.banner.location = classpath:banner.txt
+
+lec -17
+=============================
+Runners in Sprinboot
+
+Runners arre use to execute the logic only once when application is started.
+SpringApplication.run() method will call Runners
+2 types of runner:
+1) ApplicationRunner(Interface)
+2) CommandLineRunner(Interface)
+
+In spring starter project 
+inside main/java 
+new class : -> MyAppRunner inside com.isha .runner package
+
+
+@Component
+class MyAppRunner implements ApplicationRunner{
+    @Override
+    public void run(ApplicationArguments args) throws Exception {
+        System.out.println("Application Runner Executed");
+    }
+}
+
+as bootapplication started, this method will run automaticlaly by run method.
+
+@COmponennt
+class MyCmdRunner implements CommandLineRunner{
+    @Override
+    public void run(String[] args) throws Exception {
+        System.out.println("Command Line Runner Executed");
+    }
+}
+it will also run automaticallicly as bootapplication started.
+
+
+diff between CommandLineRunner and ApplicationRunner :
+1) CommandLineRunner is used for command line arguments( run method take argument as "String... args")
+2) ApplicationRunner is used for application arguments(run method take argument as "ApplicationArguments args" )
+
+UseCase :
+
+1.Loading data from db to cache(as data store in cache one time to read).
+static data (which is not going to change in future).
+and for static data we dont need to make databse every time so will use cache  , if we made databse every time for chache memory , our performance of applicationw ill be degraded.
+the process of taking data from db and store it into the cache is done by runner (logic is inside that)
+
+ @PostConstruct
+    public void init(){
+        System.out.println("Application Runner Executed");
+    }  this method will run as bootapplication started.
+
+@PreDestroy
+    public void destroy(){
+        System.out.println("Application Runner Executed");
+    }  this method will run as bootapplication stopped.
+
+
+when class has single parameterized constructor, it is optional to write @Autowired when your class is represented as spring bean using any notation like @repository, @service, @component bcs IoC dont have any other option to create object.
+
+generally ppl write code like this 
+class reportService{
+    @Autowired
+    private ReportDAO reportDAO;
+    public void printname(Integer userId){
+        String nameById = reportDAO.getNameById(userId);
+        System.out.println(nameById);
+    }
+}
+here DI is done using fieldInjection which is using reflection API(private var will be accessed outside the class) , and it is not recommended as it is violating OOps concept
+but this is not recommended so better to use constructor
+
+class reportService{
+    @Autowired
+    private ReportDAO reportDAO;
+    public reportService(ReportDAO reportDAO){
+        this.reportDAO = reportDAO;
+    }it will run automatically as single param constructor is used(no chance of null pointer exception) but when setter method will be used we need to write @Autowired.
+    public void printname(Integer userId){
+        String nameById = reportDAO.getNameById(userId);
+        System.out.println(nameById);
+    }
+}
+
+
+  @Component vs @Service vs @Repository
+
+   1. @Component
+
+✅ Generic stereotype annotation
+
+Definition:
+It is the base annotation for all Spring-managed components.
+
+Usage:
+You can use @Component when your class doesn’t fit into any of the specific layers (Service, Repository, Controller, etc.).
+
+Example:
+
+@Component
+public class EmailValidator {
+    public boolean isValid(String email) {
+        return email.contains("@");
+    }
+}
+
+
+Meaning:
+“This class is a Spring Bean — manage it in the container.”
+
+⚙️ 2. @Service
+
+✅ Used for Service Layer
+
+Definition:
+@Service is a specialization of @Component, used to annotate business logic classes (the service layer).
+
+Usage:
+Use this when your class performs business logic or service tasks (like processing data, managing transactions, etc.).
+
+Example:
+
+@Service
+public class UserService {
+    @Autowired
+    private UserRepository userRepository;
+
+    public User findUserById(Long id) {
+        return userRepository.findById(id).orElse(null);
+    }
+}
+
+
+Extra Features:
+
+It helps developers and frameworks identify that this class belongs to the service layer.
+
+In some Spring AOP configurations, transactional behaviors can be applied specifically to @Service classes.
+
+🗄️ 3. @Repository
+
+✅ Used for Data Access Layer
+
+Definition:
+@Repository is another specialization of @Component, used for DAO (Data Access Object) or repository layer classes.
+
+Usage:
+Use it for classes that interact with the database (using JDBC, JPA, Hibernate, etc.).
+
+Example:
+
+@Repository
+public class UserRepository {
+    @Autowired
+    private JdbcTemplate jdbcTemplate;
+
+    public User findById(Long id) {
+        return jdbcTemplate.queryForObject(
+            "SELECT * FROM users WHERE id = ?",
+            new Object[]{id},
+            new BeanPropertyRowMapper<>(User.class)
+        );
+    }
+}
+
+
+Extra Features:
+
+Exception translation: Spring automatically converts database-related exceptions (like SQLException) into Spring’s DataAccessException hierarchy.
+
+This is a big difference from @Component and @Service.
+
+🧠 Summary Table
+Annotation	Layer / Purpose	Extends @Component	Key Extra Behavior
+@Component	Generic Spring bean	Base annotation	None
+@Service	Service / business logic	Yes	May include AOP / transactional logic
+@Repository	Data access (DAO / DB layer)	Yes	Exception translation (JDBC/Hibernate)
+🧩 Bonus: Other Stereotype
+
+@Controller — for Web MVC controllers
+
+@RestController — shorthand for @Controller + @ResponseBody
+
+✅ Summary Rule of Thumb
+Layer	Use Annotation	Example
+Controller Layer:	@Controller / @RestController	Handles web requests
+Service Layer	:@Service	Business logic
+DAO / Repository Layer:	@Repository	Database access
+Utility / Helper:	@Component	Email validator, token generator
+
+
+lec : 19
+
+@Value :
+when we want to inject value in properties file from class we will use @Value annotation
+
+class reportService{
+    @Value("${report.type}")
+    private String type;
+}
+inside Application.properties
+report.type = excel
+
+
+================
+APplication.properties vs application.yml
+
+Both application.properties and application.yml (or application.yaml) are used to configure a Spring Boot application — but they differ in format, structure, and readability.
+
+🧩 1. What They Are
+File	Type	Purpose
+application.properties	Key–Value (flat text)	Default Spring Boot config file
+application.yml / application.yaml	YAML (structured, hierarchical)	Alternative config file, supports nesting and cleaner structure
+
+Spring Boot supports both formats, and if both exist, application.properties takes precedence (unless configured otherwise).
+
+application.properties
+server.port=8081
+spring.datasource.url=jdbc:mysql://localhost:3306/testdb
+spring.datasource.username=root
+spring.datasource.password=1234
+logging.level.org.springframework=DEBUG
+
+Application.yml
+server:
+  port: 8081
+
+spring:
+  datasource:
+    url: jdbc:mysql://localhost:3306/testdb
+    username: root
+    password: 1234
+
+logging:
+  level:
+    org.springframework: DEBUG
+
+
+Feature	.properties	.yml(yet another markup language) / .yaml
+Format	Key–Value	Hierarchical (indentation-based)
+Nesting	Dotted keys (a.b.c=value)	Indentation
+Arrays / Lists	Need indexes or comma-separated	Natural YAML list syntax
+Comments	#	#
+Multiline values	Use \	Use `
+Readability	Simple, flat	Cleaner, more structured
+
+
+Situation	Recommended Format
+Small/simple projects->	.properties (less indentation hassle)
+Large/complex projects->	.yml (cleaner grouping, profiles)
+Team collaboration	->.yml (more readable)
+Need strict key–value->	.properties
+
+propertiesfiles are used in ava lang where as YML is universal.
+in properties , for every profile , seperate properties file should be created.
+application_dev.properties
+application_prod.properties
+application_qa.properties
+in yml , multiple profile can be configured in single  yml file , (three --- will be used to seperate profile)
+
+==========================
+ Spring Data JPA
+==========================
+
+=> Application contain several layer 
+1) Presentation layer (use JSP)
+2 )web layer(Use Spring mvc module to develop)- servlet 
+3) persistence layer (Spring data jpa)-> communicate with db
+
+Spring data Jpa is used to develop persisitence layer of the application(logic which is responsible to communicate with db)
+
+adv of data JPA:
+ spring data jpa providing readymad method to perform crud operation in DB tables
+    1) CrudRepository(Interface)
+    2) JPARepository(Interface)
+
+JpA Repository = CrudRepository + sorting + Pagination.
+
+Spring Data JPA terminology:
+ 1) Data SOurce Object : REpresnt connection with database.
+ Note : data source properties we can configure in application.properties or application.yml file
+ 2) Entity Class :The class that mapped with db table
+
+ @Entity
+ @Table
+ @ID
+ @COlumn
+ 3) Repository Interface : for table will create on repository interface to perform crud operation
+ public interface StudentRepo extends CrudRepository<Entity , ID>{}
+ note : for our repository interface implementation will be provided in the runtime using proxy class
+ 4) Repository Methods : Readymade methods provided by data JPA to perform crud operation
+
+    1) save(Entity)
+    2) saveAll(Iterable<Entity> i)
+    Above 2 method are called upsert method(insert or update )
+    3) findAll()
+    4) findById(ID)
+    5) findAllById(Iterable<ID>  ids)
+    5) deleteById(ID)
+    count()
+    existById(ID id)
+    deleteById(ID id)
+    6) deleteAll()
+
+5) ORM properties:
+    auto_ddl:Dynamic schema generation
+    show_sql : Display generated queries on console 
+
+
+lec : 21
+
+First Application development using Spring Data JPA 
+=========================================================
+
+1) Create spring starter project with below dependencies:
+    a) springboot-starter-data-jpa
+    b) mysql connectors
+2) create entity class and map with db table using annotations
+3) Create Repostiory interface to perform crud operation
+4) Configure DataSOurce properties in application.yml file
+5) Run the application and test the function.
+
+
+in workbench create one db: smbs
+in STS : create one spring boot starter project :
+@Entity
+@Table(name = "Student_dtls") //optional
+public class Student {
+    @Id
+    @Column(name = "student_id")//optional
+    private Integer id;
+    @Column(name = "student_name")
+    private String name;
+    @Column(name = "student_rank")
+    private Long rank;
+    @Column(name = "student_gender")
+    private String gender;
+
+    //setter and getters
+
+
+}
+
+//inside application.properties:
+
+spring.datasource.url = jdbc:mysql://localhost:3306/smbs
+spring.datasource.username = root
+spring.datasource.password = 1234
+spring.datasource.driver-class-name = com.mysql.cj.jdbc.Driver
+jpa.Hibernate.ddl-auto = update //creation of db using jpa
+jpa.show_sql = true
+
+
+
+
+create repository :
+
+public interface StudentRepository extends CrudRepository<Student, Integer> {
+}
+//inside Application.java 
+
+class Application{
+    public static void main(String[] args) {
+       ConfigurableApplicationCOntext context=  SpringApplication.run(Application.class, args);
+       StudentRepository StudentRepository  = conext.getBean(StudentRepository.class);
+       sout(StudentRepository.getClass.getName()); return com.sun.proxy
+    }
+}
+
+dataJpa will create the connectionpool
+and internally data jpa using hikariConnectionPool to create the connection with DB.
+COmponennt scannig is also done by dataJPA instead of IoC.
+
+class Application{
+    public static void main(String[] args) {
+       ConfigurableApplicationCOntext context=  SpringApplication.run(Application.class, args);
+       StudentRepository studentRepository  = conext.getBean(StudentRepository.class);
+      Student s = new Student();
+      s.setid(101);
+      s.setName("isha");
+      s.setRank(1);
+      s.setGender("female");
+      studentRepository.save(s);
+    }
+}
+
+Optional is used to avoid the null Pointer exception in the project
+
+class Application{
+    public static void main(String[] args) {
+       ConfigurableApplicationCOntext context=  SpringApplication.run(Application.class, args);
+       StudentRepository studentRepository  = conext.getBean(StudentRepository.class);
+       Optional<Student> s = studentRepository.findById(101);
+         if(optional.isPresent()){
+           System.out.println(s.get());
+       }
+
+       tofind all
+       Iterable<Student> all = studentRepository.findAll();
+       for(Student s : all){
+           System.out.println(s);
+       }
+      
+    }
+}
+
+=============
+findByXXX methods inDataJPA
+
+by using findByXXX() methods we can retrieve the data base on non- primary ke col.
+
+when we write findByXXX method , JPA will construct query based on method name
+Note : Method naming convention will play very imp role in findByXXX methods.
+
+public interface StudentRepository extends CrudRepository<Student, Integer> {
+    public Iterable<Student> findByRank(Long rank);
+    public Iterable<Student> findByGender(String gender);
+    public Iterable<Student> findByRankAndGender(Long rank, String gender);
+    public Iterable<Student> findByRankOrGender(Long rank, String gender);
+    public Iterable<Student> findByRankIn(List<Long> rank);
+    public Iterable<Student> findByRankBetween(Long rank1, Long rank2);
+    public Iterable<Student> findByRankLessThan(Long rank);
+    public Iterable<Student> findByRankLessThanEqual(Long rank);
+    public Iterable<Student> findByRankGreaterThan(Long rank);
+    public Iterable<Student> findByRankGreaterThanEqual(Long rank);
+    public Iterable<Student> findByRankNot(Long rank);
+    public Iterable<Student> findByRankNotNull();
+}
+
+in Application class 
+
+class Application{
+    public static void main(String[] args) {
+       ConfigurableApplicationCOntext context=  SpringApplication.run(Application.class, args);
+       StudentRepository studentRepository  = conext.getBean(StudentRepository.class);
+      List<Student> findByGender = studentRepository.findByGender("female");
+      for(Student s : findByGender){
+          System.out.println(s);
+      }
+    }
+}   
+
+Note : Using findBy method wecan perform only SELECT operations .Insert  / update / delete will not work
+
+================================
+Custom queries
+===========================================
+we can execute custom queries aslo in JPA using @Query annotation
+wiil support for executing both HQL and Native SQL query
+HQL(Hibernate query lang): db independent query:
+
+=> In HQL we will use entity class name instead of table name. and entity class variable to write query
+=> HQL query will converted to SQL queries by dialect class for eecution.
+=> if we change app from one to another db , then no need to change any query bcs dialect class will take care of it.
+=> poor performance bcs of conversion
+
+
+SQL(structured query language) :db dependent query
+=> in SQL , we will use table name instead of entity class name
+=> performance is good
+
+Selection : Retriving specific rows from the table . we can achieve this using 'where keyword in the query
+         eg : select * form stud where gender = 'female'
+Projection : Retriving specific col from the table is called as project . we can achieve by using col name in query.
+        eg : select student_rank, student_gender from student .
+Note : we can combine selection and projection in single query.
+eg : select student_rank, student_gender from student where student_gender = 'female'
+eg : select student_rank, student_gender from student where student_gender = 'female' order by student_rank desc
+
+ JPA repository
+ ===============================
+ it is predefined interface provided by Spring data jpa
+ => JPA repository provided several method to perform crud operation with db.
+ => some addtional method =>
+     jpaRepostiory = Crud Repository + PagingAndSorting + QueryByExample
+
+CrudRepository(I) extends from Marker Repository(I) whereas 
+jpaRepostiory extend from PagingAndSorting and QueryByExample
+and PagingAndSorting extends from CrudRepository
+Indirectly : jpaRepostiory is grandchild of CrudRepository
+
+
+Pagination :
+======================
+
+displaying table record in multiple program is called pagination.
+eg : google-search
+Gmail inbox mail : page size(50)
+flipkart products (page size : 24)
+
+-> In Application.java 
+
+class Application{
+    public static void main(String[] args) {
+       ConfigurableApplicationCOntext context=  SpringApplication.run(Application.class, args);
+       StudentRepository studentRepository  = conext.getBean(StudentRepository.class);
+       //List<Student> st = studentRepository.findAll();
+      //// for(Student s : st){
+         //  System.out.println(s);
+      // }
+       //
+       Scanner s = new Scanner(System.in);
+       sout("enter the page no");
+
+       int pageNo = s.nextInt();
+       int pageSize = 3;
+       PageRequest pageRequest = PageRequest.of(pageNo-1, pageSize); -> 0 is start , 2 is size
+       Page<Student> page = studentRepository.findAll(pageRequest);
+       for(Student s : page.getContent()){
+           System.out.println(s);
+       }
+    }
+
+
+
+}
+
+//sorting 
+
+class Application{
+    public static void main(String[] args) {
+       ConfigurableApplicationCOntext context=  SpringApplication.run(Application.class, args);
+        StudentRepository studentRepository  = conext.getBean(StudentRepository.class);
+        List<Student> std =   studentRepository.findAll(Sort.by("gender))   
+        std.forEach(System.out::println);
+    }
+}
+
+QueryByExample
+======================
+
+QBE is used to construct select query dynamically based on entity object data
+
+class Application{
+    public static void main(String[] args) {
+       ConfigurableApplicationCOntext context=  SpringApplication.run(Application.class, args);
+        StudentRepository studentRepository  = conext.getBean(StudentRepository.class);
+       Student s = new Student();
+       s.setGender("female");
+       s.setRank(110)   
+       Example<Student> example = Example.of(s);
+       Iterable<Student> all = studentRepository.findAll(example);
+       all.forEach(System.out::println);
+    }
+}
+
+lec : 25 
+delete using custom query
+===========================
+
+class Application{
+    public static void main(String[] args) {
+       ConfigurableApplicationCOntext context=  SpringApplication.run(Application.class, args);
+       StudentRepository studentRepository  = conext.getBean(StudentRepository.class);
+       studentRepository.deleteStudent(106);
+    }
+}
+public interface StudentRepository extends JpaRepository<Student, Integer>{
+    @Query("delete from STudent where id = :sid")
+    @Modifying
+    @Transactional
+    void deleteStudent(Integer sid);
+}
+
+ whenever we are performing any non-select operation through Data JPA custom query, we need to enable transaction , required for this
+  @Modifying : is required whenever we are doing data manipulation
+
+
+public interface StudentRepository extends JpaRepository<Student, Integer>{
+
+@Query("From student")
+public void selectStudents();
+}
+
+public interface StudentRepository extends JpaRepository<Student, Integer>{
+   
+@Query("update student set gender =:gender where id = :sid")
+@Modifying
+@Transactional
+void updateGender(Integer sid, String gender);
+}
+
+Inside Application.java
+
+class Application{
+    public static void main(String[] args) {
+       ConfigurableApplicationCOntext context=  SpringApplication.run(Application.class, args);
+       StudentRepository studentRepository  = conext.getBean(StudentRepository.class);
+       studentRepository.updateGender(106, "female");
+    }
+}
+
+
+public interface StudentRepository extends JpaRepository<Student, Integer>{
+   @Query(value = "insert into student_dtls(student_id, student_name, student_gender) values(:id, :name, :gender)" )
+   @Modifying
+   @Transactional
+   void insertStudent(Integer id, String name, String gender);
+}
+
+Inside Application.java
+
+class Application{
+    public static void main(String[] args) {
+       ConfigurableApplicationCOntext context=  SpringApplication.run(Application.class, args);
+       StudentRepository studentRepository  = conext.getBean(StudentRepository.class);
+      stdentRepository.insertStudent(106, "isha", "female");
+    }
+}
+
+
+TimeStamping in dataJPA
+=========================
+@CreationTimestamp
+@UpdateTimeStamp
+
+
+in student.java 
+add tow col :
+
+@CreationTimestamp
+@Column(name = "created_date", updatable = false)
+private Date createdDate;
+@UpdateTimeStamp
+@Column(name = "updated_date", insertable = false)  
+private Date updatedDate;
+
+
+in application.java
+
+class Application{
+    public static void main(String[] args) {
+       ConfigurableApplicationCOntext context=  SpringApplication.run(Application.class, args);
+       StudentRepository studentRepository  = conext.getBean(StudentRepository.class);
+      Student s = new Student(1,"ANkur " 1111 ,Fe-Male);
+      studentRepository.save(s);
+    }
+}
+bydefault updated and created date will be created.
+  
+note : LocalDate represent only date not time where as LocalDateTime represent both date and 
+
+
+===========================
+Soft Delete and Hard Delete 
+==================================
+
+HardDelete means deleting the record from db permanently using delete query .
+
+SoftDelete means updatingthe record from db as IN-Active
+
+we can implements soft delete using additional col in db tavle (ACTIVe_SW)
+ACTIVe_SW = Y => Active record
+ACTIVe_SW = N => IN-Active record
+
+lec -27:
+
+===============
+Composite Primary key
+==================
+if you have more than one primary key then it is called composite primary key
+
+create table product(
+    product_id int,
+    product_name varchar(20),
+    product_price double precision not null,
+   primary key(product_id, product_name)
+); when we have composite pk then the combination of pk will be unique that is should not be repeated.
+Note : we canmot use generator to generate value for composite pk.
+
+
+code :
+
+db smbs
+entity class - account
+entity class -AccountPK
+
+@Embeddable
+class AccountPk{
+    private Integer accId;
+    private String accType;
+    private Long accNum;
+    public Integer getAccId() {
+        return accId;
+    }
+    public void setAccId(Integer accId) {
+        this.accId = accId;
+    }
+    public String getAccType() {
+        return accType;
+    }
+    public void setAccType(String accType) {
+        this.accType = accType;
+    }
+    public Long getAccNum() {
+        return accNum;
+    }
+    public void setAccNum(Long accNum) {
+        this.accNum = accNum;
+    }
+}
+
+class Account{
+    private String holderName;
+    private String branch ;
+
+    @EmbeddedId
+    private AccountPk accPk;
+
+    public String getHolderName() {
+        return holderName;
+    }
+    public void setHolderName(String holderName) {
+        this.holderName = holderName;
+    }
+    public String getBranch() {
+        return branch;
+    }
+    public void setBranch(String branch) {
+        this.branch = branch;
+    }
+   
+}
+
+Create AccountRepository:
+
+public interface AccountRepository extends JpaRepository<Account, AccountPk>{
+   
+}
+
+in start class :
+@SpringBootApplication
+public class Application {
+    public static void main(String[] args) {
+        ConfigurableApplicationCOntext context=  SpringApplication.run(Application.class, args);
+
+        AccountRepository accountrepo = context.getBean(AccountRepository.class);
+
+        AccountPK pk = new AccountPK();
+        pk.setAccId(101);
+        pk.setAccType("Savings");
+        pk.setAccNum(1234l);
+
+        Account ac = new Account();
+        ac.setAccPk(pk);
+        ac.setHolderName("Ankur");
+        ac.setBranch("Pune");
+        accountrepo.save(ac);
+    }
+}
+
+in properties : add =>
+jpa.hibernate.ddl-auto = update
+jpa.show-sql = true
+
+
+//how to retrive data from table when there is 3 pk
+
+AccountPK pk = new AccountPK();
+        pk.setAccId(101);
+        pk.setAccType("Savings");
+        pk.setAccNum(1234l);
+Optional<Account> acc = accountrepo.findById(pk);
+if(acc.isPresent()){
+    System.out.println(acc.get());
+}
+
+==================================
+Connection Pooling in DataJPA:
+===================================
+connection pooling is used to maintain connection req for our application
+for every db Operation ,getting new connection is costly and performance is low, to avoid this will use connection pool.
+getting connection from db directly is not recommended bcs it will degrade our application.
+
+we need to create connection pool to store connection when our application is starting
+to perform db operation we need to get connection from Connection pool instead of getting from DB. 
+
+Note : Spring data JPA will use Hikari Connection pool by default
+
+
+lec : 28
+==================================
+working with Stored Procedures  using data jpa:
+====================================
+procedure : means set of sql queries
+procedure : used to write business logic at db side.
+procedure are used to improve performance of application
+
+code :(in workbench)
+DELIMETER $$
+create procedure getproducts()
+begin
+    select * from product;
+end
+$$
+DELIMETER ;
+
+call getProducts();
+
+code : in spring starter project :
+application.yml file :
+
+spring:
+  datasource:
+    url: jdbc:mysql://localhost:3306/testdb
+    username: root
+    password: 1234
+    driver-class-name: com.mysql.cj.jdbc.Driver
+    Hikari:
+     
+      maximum-pool-size: 20
+     jpa:
+      hibernate:
+        ddl-auto: update
+        show-sql: true 
+
+entity class : Product 
+
+@Entity
+class Product {
+    @Id
+    private Interger productId;
+    private String productName;
+    private Double productPrice;
+
+    public Integer getProductId() {
+        return productId;
+    }
+    public void setProductId(Integer productId) {
+        this.productId = productId;
+    }
+    public String getProductName() {
+        return productName;
+    }
+    public void setProductName(String productName) {
+        this.productName = productName;
+    }
+    public Double getProductPrice() {
+        return productPrice;
+    }
+    public void setProductPrice(Double productPrice) {
+        this.productPrice = productPrice;
+    }
+
+}
+
+//calling procedure using JpaRepository
+ProductRepository extends JPARepository<Product, Integer>{
+    @Query(value = "call getProducts()", nativeQuery = true)
+    List<Product> getAllProducts();
+}
+
+in Application class 
+class Application{
+public static void main(String[] args) {
+        ConfigurableApplicationCOntext context=  SpringApplication.run(Application.class, args);
+        ProductRepository productRepository = context.getBean(ProductRepository.class);
+        List<Product> products = productRepository.getAllProducts();
+        for(Product p : products){
+            System.out.println(p);
+        }
+    }
+}
+
+lec -29 
+================
+
+Association Mapping/Relationship in DB tables
+==================
+divide inot 4 type:
+
+to establish rltnshp bw table , will use fk.
+
+OneToOne (eg : one person will have one passport)
+OneToMany(one employee will have multiple address)
+ManyToOne(Multiple books belong to one Author)
+ManyToMany(multiple users having multiple roles)
+
+whe db tables are having relation then we need to represnt the relation in our entity classes also .
+The process of represnting db tables relation in entity class is called as Association Mapping.
+
+cascade Type : Default type is NONE
+Fetch Type : Default type is Lazy 
+
+changes made on parent class to reflect on child class as well ,for that will use casade type 
+eg : when we delete parent record then we want to delete child record also .
+
+fetch type represent when to load child class , it will load along with parent or not will determine by this type.
+
+
+==============
+OneToMany Mapping 
+======================
+
+spring starterProject : data_jpa_one_to_many
+application.yml:
+spring:
+ datasource:
+  url: jdbc:mysql://localhost:3306/testdb
+  username: root
+  password: 1234
+  driver-class-name: com.mysql.cj.jdbc.Driver
+  Hikari:
+   maximum-pool-size: 20
+
+  jpa:
+   hibernate:
+    ddl-auto: update
+    //use create if you want to drop table if created already
+    show-sql: true
+
+1.Employee Entity
+2.Address Entity
+
+@Entity
+class Employee{
+    @Id
+    @GenertadValue(strategy = GenerationType.IDENTITY)
+    private Integer empId;
+    private String empName ;
+    private Double empSalary
+
+    @OneToMany(mappedBy = "emp" cascade  = CascadeType.ALL fetch = FetchType.EAGER)
+    //that means whatever i manipulate with this emp table , show effect on below address table db as well.
+    fetchtype eager will retrive address also along with parent.
+    private List<Address> addresses;
+    //setter and getters
+    public Integer getEmpId() {
+        return empId;
+    }
+    public void setEmpId(Integer empId) {
+        this.empId = empId;
+    }
+    public String getEmpName() {
+        return empName;
+    }
+    public void setEmpName(String empName) {
+        this.empName = empName;
+    }
+    public Double getEmpSalary() {
+        return empSalary;
+    }
+    public void setEmpSalary(Double empSalary) {
+        this.empSalary = empSalary;
+    }
+}
+
+@entity
+class Address{
+    @Id
+    @GenertadValue(strategy = GenerationType.IDENTITY)
+    private Integer addrId;
+    private String City;
+    private String State;
+    private String Country;
+    @ManyToOne
+    @JoinColumn(name ="emp_id")  //represnt fk
+    private Employee emp;
+    //setters and getters
+
+    public Integer getAddrId() {
+        return addrId;
+    }
+    public void setAddrId(Integer addrId) {
+        this.addrId = addrId;
+    }
+    public String getCity() {
+        return City;
+    }
+    public void setCity(String city) {
+        City = city;
+    }
+    public String getState() {
+        return State;
+    }
+    public void setState(String state) {
+        State = state;
+    }
+    public String getCountry() {
+        return Country;
+}
+}
+
+create empRepository:
+public interface EmployeeRepository extends JpaRepository<Employee, Integer>{
+    //crud operation
+}
+
+create addressRepository:
+public interface AddressRepository extends JpaRepository<Address, Integer>{
+    //crud operation
+}   
+
+
+In Application.java
+
+class Application{
+    public static void main(String[] args) {
+        ConfigurableApplicationCOntext context=  SpringApplication.run(Application.class, args);
+
+        EmployeeRepository empRepository = context.getBean(EmployeeRepository.class);
+        AddressRepository addressRepository = context.getBean(AddressRepository.class); 
+
+       
+
+        Employee e = new Employee();
+        e.setEmpName("abc");
+        e.setEmpSalary(10000);
+        
+
+        Address a1 = new Address();
+        a1.setCity("bangalore");
+        a1.setState("karnataka");
+        a1.setCountry("india");
+        a1.setEmp(e);  //this add is also for emp e 
+
+         Address a2= new Address();
+        a2.setCity("Hyderabad");
+        a2.setState("TG");
+        a2.setCountry("india");
+        a2.setEmp(e); // this add is also for emp e
+
+    //setting address to emp
+        List<Address> list = new ArrayList<>();
+        list.add(a1);
+        list.add(a2);
+        e.setAddresses(list);
+        context.getBean(EmployeeRepository.class).save(e);
+      
+
+    //to delete 
+    empRepository.deleteById(1);
+    }
+    //addressRepository.findById(3);
+}
+
+lec 30 :
+
+OneToOne
+===========================
+
+class person :
+class passbook:
+
+@Entity
+class Person{
+    @Id
+    @GenertadValue(strategy = GenerationType.IDENTITY)
+    private Integer persinId;
+    private String personName;
+    private String personGender;
+
+    @OneToOne(mappedby = "person" ,casade = CascadeType.ALL)
+    @JoinColumn(name = "passport_id")
+    private Passport passport;
+    //setter and getters
+    public Integer getPersinId() {
+        return persinId;
+    }
+    public void setPersinId(Integer persinId) {
+        this.persinId = persinId;
+    }
+    public String getName() {
+        return name;
+    }
+    public void setName(String name) {
+        this.name = name;
+    }
+    public Passport getPassport() {
+        return passport;
+    }
+    public void setPassport(Passport passport) {
+        this.passport = passport;
+    }
+}
+
+
+class PassPort{
+    @Id 
+    @GenertadValue(strategy = GenerationType.IDENTITY)
+    private Integer passportId;
+    private String passportNumber;
+    private LocalDate issueDate;
+    private LocalDate expiryDate;
+    @OneToOne
+    @JoinColumn(name = "person_id")
+    private person person;
+ 
+    //setter and getters
+
+}
+
+
+interface PersonRepository extends JpaRepository<Person, Integer>{
+    //crud operation
+}
+
+interface PassPortRepository extends JpaRepository<PassPort, Integer>{
+    //crud operation
+}
+
+
+Application.java
+
+class Application{
+    public static void main(String[] args) {
+        ConfigurableApplicationCOntext context=  SpringApplication.run(Application.class, args);
+        PersonRepository personRepository = context.getBean(PersonRepository.class);
+        PassPortRepository passportRepository = context.getBean(PassPortRepository.class);
+
+        //object creation 
+       Person p = new Person();
+       p.setPersonName("abc");
+       p.setPersonGender("male");
+     
+
+       PassPort pass = new PassPort();
+       pass.setPassportNumber("1234");
+       pass.setIssueDate(LocalDate.now());
+       pass.setExpiryDate(LocalDate.now().plusMonths(6));
+       
+       
+       p.setPassport(pass);
+       pass.setPerson(p);
+       //saving only person , will save passposrt as well
+       personRepository.save(p);
+
+
+       personRepository.findById(1); //will retireve both person and passport bcs of oneToOne.
+
+
+       personRepository.deleteById(1);.//will delete person and passport
+       
+    }
+
+
+}
+
+lec : 31
+======================
+
+Spring Web MVC
+=========================
+it is one module availabile in spring framework 
+used to develop mainly 2 type of app :
+   1 ) web application (b2C) eg : gmauil ,db ,naukri
+   2) Distributed application(B2B) : makemytrip , 
+
+web and distributed application made easy 
+Form data Binding to java objects
+flexibility in form binding(typecasting will be done )
+form validation(server validation)
+support multiple Presentation technologies(jsp ,thymeleaf)
+Embedded server(tomcat)
+
+
+Spring makes it simple to build web and distributed applications by providing:
+
+A robust MVC framework for handling web requests.
+
+Loose coupling using dependency injection (IoC container).
+
+Support for RESTful web services.
+
+Integration with distributed systems through messaging (e.g., JMS, Kafka) and remote access (e.g., RMI, HTTP invokers).
+
+✅ In short: Spring abstracts away the complexity of building scalable, distributed, and web-based applications.
+
+📝 Form Data Binding to Java Objects
+===============================================
+
+Spring MVC automatically binds form input data from an HTML form to Java objects (POJOs).
+
+Example:
+
+<form action="/register" method="post">
+    <input type="text" name="username"/>
+    <input type="text" name="email"/>
+    <button type="submit">Register</button>
+</form>
+
+
+Java Controller:
+
+@PostMapping("/register")
+public String registerUser(@ModelAttribute User user) {
+    // form fields automatically bind to User properties
+    System.out.println(user.getUsername());
+    return "success";
+}
+
+
+🟢 The @ModelAttribute annotation maps form fields to the User object properties automatically.
+
+⚙️ Flexibility in Form Binding
+============================================
+
+Spring provides flexible data binding options:
+
+Supports complex objects, nested objects, and collections.
+
+Allows custom property editors or formatters for type conversion (e.g., converting String to Date).
+
+Can pre-populate forms with existing data.
+
+Works with @InitBinder methods to customize binding logic.
+
+Example:
+
+@InitBinder
+public void initBinder(WebDataBinder binder) {
+    binder.registerCustomEditor(Date.class, new CustomDateEditor(new SimpleDateFormat("yyyy-MM-dd"), false));
+}
+
+✅ Form Validation (Server-Side Validation)
+============================================
+
+Spring integrates JSR-303/JSR-380 (Bean Validation) using annotations like @NotNull, @Size, @Email, etc.
+
+Example:
+
+public class User {
+    @NotBlank
+    private String username;
+
+    @Email
+    private String email;
+}
+
+
+Controller:
+
+@PostMapping("/register")
+public String registerUser(@Valid @ModelAttribute User user, BindingResult result) {
+    if (result.hasErrors()) {
+        return "registerForm"; // back to form if validation fails
+    }
+    return "success";
+}
+
+
+🟣 @Valid triggers validation, and BindingResult holds the validation errors.
+
+🖼️ Support for Multiple Presentation Technologies
+=========================================================
+
+Spring MVC supports multiple view technologies — not just JSP.
+
+You can use:
+
+JSP / JSTL
+
+Thymeleaf
+
+FreeMarker
+
+Velocity
+
+Mustache
+
+Configuration example in application.properties:
+
+spring.mvc.view.prefix=/WEB-INF/views/
+spring.mvc.view.suffix=.jsp
+
+
+Or for Thymeleaf:
+
+spring.thymeleaf.prefix=classpath:/templates/
+spring.thymeleaf.suffix=.html
+
+
+✅ In short: You can choose any front-end view layer you prefer — Spring is flexible and pluggable.
+
+💡 Summary Table
+Feature	Description
+Web & Distributed Applications	Simplifies development of scalable, loosely coupled web apps
+Form Data Binding	Maps form fields directly to Java objects
+Flexibility in Binding	Supports nested objects, lists, custom editors
+Form Validation	Built-in server-side validation using JSR annotations
+Multiple View Technologies	Works with JSP, Thymeleaf, FreeMarker, etc.
+
+========================
+Spring Web MVC Architecture
+====================================
+1) Dispatcher Servlet :act as a front controller deals with request and response.
+2)HandlerMapper : identify which request should be processedby which controller and which method
+3) Controller : will handle request and decide respond to send using modeland view object
+4)ModelAndView : Model represent data in key-value format . View represent logical file name to display.
+
+5) View Resolver : used to identify physical location of view files.
+6) view component : used to render model data on view file.
+
+step 1 : request will be send by client to dispatcher servlet.
+step2 : immediately dispatcher servlet will send request to handler mapper(url pattern).
+step3 : handler mapper will identify this req belong to  which controller and which method should be processed. and give back to dispatcher servlet
+step 4 :  dispatcher servlet will send request to controller will process the request and decide which view to render and which data to send to view. and give data in term of model and view to dispatcher.
+step 5 :dispatcherservlet will ask to view resolver to give view name and view resolver will give physical location of view file.
+step 6 : dispatcher servlet will ask view component to render model data on view file.
+and finally dipatcher will send response to client. 
+
+lec : 32
+ 
+what is context-path :
+project name we can use as context path
+spring.mvc.view.prefix = /views/
+spring.mvc.view.suffix = .jsp
+
+server.port = 9090
+
+server.sevlet.context_path = /WebApp
+
+how to send data by client to server ?
+in 3 ways :
+1 ) query param
+2) path param
+3) request body
+
+query Param :
+======================
+are used to send data from client to server in url
+also called as request parameter
+will represnt data in key-value format
+should presnt only at the end of url
+will start with '?' symbol
+will be seperated by '&' symbol
+
+eg : www.youtube.com/watch?v=1234&name=Isha
+
+to read parameter in spring controller we will use @RequestParam annotation
+
+
+path parameter 
+================================
+also called as uri paramater
+used to send data from client to server in uri
+will represnt data in key-value format
+should presnt anywhere in the URI
+will start with '/' symbol
+will be seperated by '/' symbol
+
+eg : www.youtube.com/1234/Isha
+
+to read parameter in spring controller we will use @PathVariable annotation
+
+lec : 33
+web mvc application:
+
+dependencies 
+springboot dev tools 
+mysql
+
+in main/java 
+create controller  : BookCOntrolelr
+
+
+@Controller
+class BookController{
+    //http://localhost:8080/msg?name=Isha
+  @GetMapping("/msg") -> binding method to get request
+  public ModelAndView getMessage(@RequestParam("name")String uname){
+      String msgTxt = uname + ", Good Morning";
+
+      ModelAndView mav = new ModelAndView();
+     mav.addObject("msg", msgTxt);
+     mav.setViewName("index");
+     return mav;  
+
+
+  }
+}
+webapp/views/index.jsp
+
+<body>
+    <h1 th:text="${msg}"></h1>
+</body>
+
+application.properties :
+spring.mvc.view.prefix = /views/
+spring.mvc.view.suffix = .jsp
+
+//add dependency in pom.xml
+
+<dependency>
+    <groupId>org.apache.tomcat.embed</groupId>
+    <artifactId>tomcat-embed-jasper</artifactId>
+   
+</dependency>
+
+if you dont add tomcat.embed.jasper , jsp page will get Downloaded.
+
+lec : 34
+
+@Controller
+class BookController{
+    //http://localhost:8080/msg?name=Isha
+  @GetMapping("/msg") -> binding method to get request
+  public ModelAndView getMessage(@RequestParam("name")String uname){
+      String msgTxt = uname + ", Good Morning";
+
+      ModelAndView mav = new ModelAndView();
+     mav.addObject("msg", msgTxt);
+     mav.setViewName("index");
+     return mav;  
+
+
+  }
+   //http://localhost:8080/book?name=spring&author=Isha
+  @GetMapping("/book")
+  public ModelAndView getBookData(@RequestParam String name , String author)
+  { 
+    sout("Name ::" +name);
+    sout("Author ::" +author);
+      ModelAndView mav = new ModelAndView();
+      mav.addObject("msg",name + "by"+author+ "Book is ut of stock...");
+      mav.setViewName("index");
+      return mav;
+  }}
+
+
+  @Controller
+  public class CarController{
+
+    @GerMapping("/car/{carId}/hyd")
+    public ModelAndView getCarColor(@PathVariable Integer carId){
+        String color = null;
+        if(carid >=100){
+            color = "red";
+        }else{
+            color = "black";
+        }
+        ModelAndView mav = new ModelAndView();
+        mav.addObject("msg" , "Car color is "+color);
+        mav.setViewName("index");
+        return mav;
+    }
+    //http://localhost:8080/stock/audi/location/hyderabad
+    //eg : 2, with 2 path parameter
+    @GetMapping("/stock/{brand}/location/{loc}")
+    public ModelAndView getCarStock(@PathVariable String brand , String loc){
+        ModelAndView mav = new ModelAndView();
+        mav.addObject("msg" , "In " +loc+ " "+brand+" is available in stock");
+        mav.setViewName("index");
+        return mav;
+    }
+  }
+
+
+  Controller can be developed using 2 ways :
+  1st : By taking modelANdView as return type
+  2nd : By taking String as return type
+
+
+1st method :
+  @Controller
+  public class MyController{
+    @GetMapping("/welcome")
+    public ModelAndView getWelcome(@RequestParam String name){
+        String msg = "Welcome "+name;
+        ModelAndView mav = new ModelAndView();
+        mav.addObject("msg" , msg);
+        mav.setViewName("index");
+        return mav;
+    }
+  }
+
+2nd Method :
+
+
+  @Controller
+  public class MyController{
+    @GetMapping("/greet")
+    public String getWelcome(@RequestParam String name,Model model){
+        model.addAttribute("msg",name+", Good Evening");
+       
+        return "index";
+    }
+  }
+
+  Let’s clearly break down the differences between them 👇
+
+🧩 1️⃣ First Method – Using ModelAndView
+@Controller
+public class MyController {
+    @GetMapping("/welcome")
+    public ModelAndView getWelcome(@RequestParam String name) {
+        String msg = "Welcome " + name;
+        ModelAndView mav = new ModelAndView();
+        mav.addObject("msg", msg);   // Add data to model
+        mav.setViewName("index");    // Set view name
+        return mav;
+    }
+}
+
+🔍 Explanation:
+
+Return type: ModelAndView
+
+Purpose: Combines both model (data) and view (page name) in a single object.
+
+You explicitly:
+
+Add data → mav.addObject("msg", msg)
+
+Set view name → mav.setViewName("index")
+
+The ModelAndView object is returned to the DispatcherServlet, which:
+
+Resolves the view name (index)
+
+Passes the model data (msg) to that view.
+
+✅ Used when you want both model and view in one return object.
+
+🧩 2️⃣ Second Method – Using Model and returning String
+@Controller
+public class MyController {
+    @GetMapping("/greet")
+    public String getWelcome(@RequestParam String name, Model model) {
+        model.addAttribute("msg", name + ", Good Evening");
+        return "index";
+    }
+}
+
+🔍 Explanation:
+
+Return type: String
+
+The return value "index" is only the view name.
+
+You pass data separately using the Model object (model.addAttribute("msg", ...)).
+
+The view resolver automatically picks up the model attributes and renders the "index" view.
+
+✅ Used when you just need to send data and specify a view name (simpler and more common).
+
+⚖️ Difference Summary
+Aspect	Using ModelAndView	Using Model (and return String)
+Return Type	ModelAndView	String
+How Data is Passed	Via mav.addObject("key", value)	Via model.addAttribute("key", value)
+How View is Specified	mav.setViewName("viewName")	Return "viewName" as string
+When to Use	When you want to combine model and view together in one object	When you want simpler syntax and less boilerplate
+Common Usage	Older or more explicit style	More modern and commonly used style
+Example Output	“index.jsp” or “index.html” rendered with msg = “Welcome Isha”	“index.jsp” or “index.html” rendered with msg = “Isha, Good Evening”
+💡 TL;DR
+
+🧱 ModelAndView = older, more explicit way (contains both model + view).
+
+🚀 Model + return "viewName" = modern, cleaner way (preferred today).
+
+queryand path param is used to send client to server whereas model is used to e=send server to client
+
+Note : Method return type is string which represnt logical view name , Model is used to send data from controller to UL in key-value format
+
+================
+how to develop form using spring mvc
+==========================
+
+=> form are essential part in web application
+=> forms are used to collect data from user to perform business operation.
+ 
+
+ New Project : spring starter
+
+ webApp/views/index.jsp
+
+ <body>
+     <form action = "" method = "POST">
+         <table>
+           <tr>
+              <td> Name :   </td> 
+              <td> <input type = "text" name = "name"> </td>
+            </tr>
+            <tr>
+              <td> Email :   </td>
+              <td> <input type = "email" name = "email"> </td>
+            </tr>
+               <tr>
+              <td> Phno :   </td>
+              <td> <input type = "number" name = "phno"> </td>
+            </tr>
+            <tr>
+              <td> <input type = "submit" value = "Submit"> </td>
+            </tr>
+     </form>
+ </body>
+
+ application properties :
+
+ spring.mvc.view.prefix = /views/
+ spring.mvc.view.suffix = .jsp
+
+
+//create binding class :
+class User{
+    private String name;
+    private String email;
+    private String phno;
+    public void setName(String name){
+        this.name = name;
+    }
+    public void setEmail(String email){
+        this.email = email;
+    }
+    public void setPhno(String phno){
+        this.phno = phno;
+    }
+    public String getName(){
+        return name;
+    }
+    public String getEmail(){
+        return email;
+    }
+    public String getPhno(){
+        return phno;
+    }
+}
+ //in controller
+
+@Controller
+public class UserController{
+   @GetMapping("/")
+   public String loadForm(){
+     return "index";
+
+   }
+   @PostMapping("/")
+   public String submitForm(@ModelAttribute User user, Model model){
+       model.addAttribute("msg","user saved");
+       return "index";
+   }
+} 
+🧩 Code
+@Controller
+public class UserController {
+
+   @GetMapping("/")
+   public String loadForm() {
+     return "index";
+   }
+
+   @PostMapping("/")
+   public String submitForm(@ModelAttribute User user, Model model) {
+       model.addAttribute("msg", "user saved");
+       return "index";
+   }
+}
+
+
+🔍 Step-by-Step Explanation
+1️⃣ @Controller
+
+
+This annotation marks the class as a Spring MVC Controller.
+
+
+It tells Spring that this class will handle web requests (HTTP GET, POST, etc.).
+
+
+The DispatcherServlet (Spring’s front controller) routes matching URLs to the methods in this class.
+
+
+
+2️⃣ @GetMapping("/")
+@GetMapping("/")
+public String loadForm() {
+    return "index";
+}
+
+What happens:
+
+
+This method handles HTTP GET requests for the root URL /.
+
+
+Typically, this is when the user first visits the page.
+
+
+It returns "index", which is the name of the view (for example, index.jsp or index.html).
+
+
+The view resolver (configured in Spring) looks up that view and renders it.
+
+
+✅ Purpose: To load or display the form page.
+
+3️⃣ @PostMapping("/")
+@PostMapping("/")
+public String submitForm(@ModelAttribute User user, Model model) {
+    model.addAttribute("msg", "user saved");
+    return "index";
+}
+
+What happens:
+
+
+This method handles HTTP POST requests sent to /.
+
+
+It’s triggered when the user submits the form on the index page.
+
+
+
+4️⃣ @ModelAttribute User user
+
+
+Automatically binds form input fields to a User object.
+
+
+Spring uses data binding — it matches form field names with the User class’s property names.
+
+
+Example:
+If your form looks like this:
+<form action="/" method="post">
+    <input type="text" name="username"/>
+    <input type="text" name="email"/>
+    <button type="submit">Submit</button>
+</form>
+
+and your User class is:
+public class User {
+    private String username;
+    private String email;
+
+    // getters and setters
+}
+
+Then Spring automatically does:
+user.setUsername(formValueOfUsername);
+user.setEmail(formValueOfEmail);
+
+
+5️⃣ Model model
+
+
+The Model object is used to pass data from the controller to the view.
+
+
+You can add attributes that will be accessible in the JSP/Thymeleaf page.
+
+
+Here:
+model.addAttribute("msg", "user saved");
+
+adds a message attribute to the model.
+In your index.jsp, you could display it as:
+<p>${msg}</p>
+
+
+6️⃣ return "index";
+
+
+After handling form submission, the method returns "index", meaning the user stays on the same page.
+
+
+The updated model (with "msg" : "user saved") will be displayed on the reloaded page.
+
+
+
+🧠 Flow Summary
+StepHTTP MethodActionController MethodReturned ViewDescription1GETUser opens form pageloadForm()indexLoads empty form2POSTUser submits formsubmitForm()indexProcesses data and shows success message
+
+✅ Example Interaction
+🧭 Step 1 — Load Page (GET /)
+→ Shows the index form
+(no message yet)
+🧭 Step 2 — Submit Form (POST /)
+→ Spring binds form data to User
+→ Adds msg = "user saved"
+→ Reloads the same page (index.jsp) with the message displayed
+
+💡 In Short:
+
+
+@GetMapping("/") → displays the form
+
+
+@PostMapping("/") → processes the form
+
+
+@ModelAttribute → automatically binds form data to a Java object
+
+
+Model → passes success message back to the view
+
+
+lec : 35 
+
+Spring web mvc module provided form tag library to simplify  forms development 
+<form : form/>
+<form:input/>
+<form :password/>
+<form : radiobutton/>
+<form:checkbox/>
+<form:select/>
+
+Requirement : develop student web application with below funtinality
+1) Student registration(store in db)
+    a)Nme :textField
+    b) email -textField
+    c) gender - radio button
+    d) course - drop down
+    e)timing - checkbox
+2) view Student - display all reg studnet details in webpage
+==============================================
+
+Create Springboot application with below dependencies
+a) web-starter
+b)dtatjpa-starter
+c)h2
+d)devtools
+e)jstl -manually
+f) tomcat embed jasper - manually
+
+2) create entity class and repository interface
+3) create controller class and handle request and response
+4) create view fle using jsp
+5) configure below properties in application.properties/yml file
+6) Run the application and test it.
+
+Note : this is incomplete ====================
+
+
+thymeleaf
+===================
+
+thymleaf you can use as Presentation technology in spring web mvc based application
+it is alternate for jsp
+why we need this ?
+bcs jsp cant be executed in browser directly.
+jsp page should be converted into sevlet for execution.
+thymeleaf is a template engine which can be used in thml pages directly.
+HTML + Thymeleaf = dynamic web pages
+thymleaf pages are faster than jsp pages on performances
+thymeleaf introduced to overcome jsp problems.
+
+to use thymeleaf in boot application we need to add below starter :-   'spring-boot-starter-thymeleaf'
+
+ Application development with thymeleaf 
+ ======================================
+
+ 1) create boot app with below dependencies
+
+    a) web-starter
+    b) thymeleaf-starter
+    
+    c) devtools
+   
+
+2) Create spring controller with required methods
+3) Ctreate thymeleaf templates under src/main/resources folder(extension is .html)
+4) run the applicationa and test
+
+completed : in intellij : Thymeleaf_App
+
+How to configure jetty as Embeded server
+===============================
+
+make package as war file 
+add dependency as Speing web and Spring web devtools
+
+in pom.xml :
+<dependency>
+   <groupId>org.springframework.boot</groupId>
+   <artifactId>spring-boot-starter-tomcat</artifactId>
+</dependency> this is dependecy is coming as by default.
+
+remove this dependency from pom.xml 
+still tomcat will started by default as embebs server , to add jwtty as default server we need to configure exclusions
+
+<exclusions>
+    <exclusion>
+        <groupId>org.springframework.boot</groupId>
+        <artifactId>spring-boot-starter-tomcat</artifactId>
+    </exclusion>
+</exclusions>
+aftre that add jetty dependenci :
+
+<dependency>
+    <groupId>org.springframework.boot</groupId>
+    <artifactId>spring-boot-starter-jetty</artifactId>
+</dependency>
+
+
+class MsgController{
+    @GetMapping("/welcome")
+    public String getWelcomeMsg(){
+        Strign msg = "Welcome to Ashok IT..!!!";
+        return "msg"; //returning directly msg which will not be understandable by dispatcher  to make it understandable we need to ass @ResponseBody
+
+
+    }
+   //use this as correct sysntax
+    @GetMapping("/welcome")
+    @ResponseBody
+    public String getWelcomeMsg(){
+        return "welcome to Isha"; 
+    }
+}
+
+
+
+
+
+    @GetMapping("/greet")
+    public String getGreetMsg(Model model){
+        model.addAttribute("msg", " Good Evening");
+        return "index"; -> returning view file as index.html
+    }
+
+
+}
+
+@Controller + @ResponseBody = @Restcontroller
+@RestController is used to send direct response to client without any view files.
+
+lec : 38
+======================================
+What is Interceptor In SpringWebMVC?
+
+used for preprocessing and postprocessing of request and response.
+    pre-processing : Before Request processing by controller method
+    post-processing : After Request processed by controller method
+can be used totrap each and every req.
+
+use case : whatever commong logic is req in controller we can write in interceptor.
+  eg : calc request processing time.
+       Log request and response details.
+       request Authenctication
+
+to use it :
+
+@Component
+ class RequestLogInterceptor implements HandlerInterceptor{
+    @Override
+    public boolean preHandle(HttpServletRequest request, HttpServletResponse response, Object handler) throws Exception {
+        System.out.println("prehandle () method........");
+        long startTime = System.currentTimeMillis();
+        request.setAttribute("startTime", startTime);
+        return HandlerInterceptor.super.preHandle(request, response, handler);
+
+        //if here i return false then request will not go to controller.
+
+        String clientId = request.getHeader("clientId");
+        if(clientId.equals("Isha")){
+            return true;
+        }
+        return false;
+    }
+    @Override
+    public void postHandle(HttpServletRequest request, HttpServletResponse response, Object handler, ModelAndView modelAndView) throws Exception {
+        System.out.println("postHandle() method called......);
+
+        long endTime = System.currentTimeMillis();
+        long requestProcessingTime = endTime - (Long) request.getAttribute("startTime");
+        System.out.println("Request processing time : " + requestProcessingTime);
+
+
+        HandlerInterceptor.super.postHandle(request, response, handler, modelAndView);
+    }
+}
+
+//now project will not understand that there is interceptor , so for that create c0nfig file
+
+com.isha.config :
+@Configuration
+class AppConfig extends WebMvcConfigurerAdapter{
+
+    @Autowired
+    private RequestLogInterceptor logInterceptor;
+    @Override
+    public void addInterceptors(InterceptorRegistry registry) {
+        registry.addInterceptor(LogInterceptor);
+    }
+}
+
+================================
+lec : 39
+===============
+
+Exception Handling in spring web MVC
+=====================================
+
+exception disturbs normal flow of our application execution
+when exception occur then our program will terminate abnormally.
+As a developer we should handle exception to achieve graceful termination of our application
+
+to handle exception in spring web mvc we need to use @ExceptionHandler
+
+@ExceptionHandler(Exception.class)
+public String handleException(Exception ex){
+    return "error";
+}
+
+here "error " is errorpage which will be created inside template
+
+create one GlobalExceptionHandler 
+whith annotate @RestControlerAdvice
+
+@RestControlerAdvice
+class GlobalExceptionHandler{
+    @ExceptionHandler(Exception.class)
+    public String handleException(Exception ex){
+        return "error";
+    }
+}
+
+
+=======================
+Restful Services and microservices
+===============================
+
+Restful services :
+   distributed application
+   distributed technologies
+   rest introduction
+   rest architecture
+   HTTP Protocol(Method + Status code)
+   XML and JAX-b
+   JSON and Jackson API
+
+   Rest API development(provider)
+   restCotroller
+   GET + POST + PUT+DELETE Method 
+   query Param and path param (use)
+   Request Body and response body
+   REST API tetsing using Postman
+   Swagger
+
+   Rest Client development(Consumer)
+   restTemplate class(outdated)
+   webclient 
+
+
+Exception handling in restAPI
+
+
+Part 2 :
+Authenctication
+Authorization
+Basic Authentication
+JWT
+OAuth2.0
+
+part 3) 
+Microservices with spring cloud
+
+    Monolithic
+    Microservices intro 
+    Microservices architecture
+    Service Registry (Eureka Server)
+    Admin Server+ Admin Client
+    Distributed log Tracing (zipkin + sleuth)
+    API Gateway(filter + rounting) -cloud gateway
+
+  
+    Fiegn CLient(Interservice Communication)
+    Load Balancers(Ribbon)
+    Circuit Breaker with Reselliance
+    config server
+
+Part 4 : 
+Spring boot with redis integration
+Spring boot with kafka integration
+spring boot with Docker Integration
+   
+
+
+
+🔷 Distributed Application
+A distributed application is an application where components are spread across multiple computers (nodes) connected through a network, but they work together as a single system.
+If One application is communicating with another appication then it is Distributed application.
+➤ They are used for Business to Business commnication unlike web applciaton communicate with Business to Client (C2B).
+To Develop distributed applciaton with B2B scnario we will used restful services.
+
+Provider : The application which is providing the services to the consumer.
+Consumer : The application which is consuming the services provided by the provider.
+
+One provider have multiple client 
+  IRCTC (provider) => MMT , Yatra , Goibibo (clients)
+⚙️ Key Idea:
+Instead of all logic running on one server (like in a monolithic app), different parts — frontend, backend, databases, microservices, etc. — run on different machines or locations and communicate via network protocols (like HTTP, RPC, or gRPC).
+
+✅ Example: E-commerce Application
+➤ Frontend (React app) → runs on user’s browser.
+➤ Backend API (Spring Boot) → runs on AWS server.
+➤ Database (MySQL) → runs on a separate database server.
+➤ Payment service (third-party) → hosted externally.
+
+All these parts interact to form one working e-commerce platform — that’s a distributed application.
+
+🔄 Characteristics:
+➤ Multiple independent nodes (different machines).
+➤ Communication over network (e.g., REST, gRPC).
+➤ Data sharing and synchronization between components.
+➤ Scalability – you can scale specific services independently.
+➤ Fault tolerance – if one node fails, others can still run.
+
+🧱 Architecture Examples:
+➤ Client–Server (basic distributed system)
+➤ 3-Tier Architecture (UI, Application Server, Database)
+➤ Microservices Architecture (each service deployed independently)
+➤ Cloud-Native Applications (services running across data centers)
+
+🧰 Technologies Used:
+➤ APIs / REST / gRPC for communication
+➤ Message Queues (Kafka, RabbitMQ) for async communication
+➤ Databases like MongoDB, Cassandra (distributed data)
+➤ Load Balancers for traffic distribution
+➤ Containers / Kubernetes for deployment
+
+🔁 Another Scenario of Distributed Application
+✅Example:MMT ↔ IRCTC — A Real Distributed Interaction Example
+➤ Both MMT (MakeMyTrip) and IRCTC are independent distributed systems,
+but they interact with each other over a network to complete a single user request.
+➤ That interaction itself makes the overall system — the combination of MMT + IRCTC + users — a larger distributed ecosystem.
+➤ MMT doesn’t own the train data — it connects to IRCTC’s distributed system through APIs.
+➤ Both systems communicate and cooperate over the internet, while users experience it as one smooth platform.
+➤ XML and JSON data will be used as mediaters to transfer data between MMT and IRCTC.
+
+
+🔷 Intereoperability
+➤ The term interoperability refers to the ability of two or more systems to work together, even if they are not built for the same purpose or use the same architecture.
+➤ It is a way to ensure that different systems can communicate and exchange data with each other, even if they are built using different technologies or have different interfaces/language.
+
+
+🔷 XML
+XML (eXtensible Markup Language) is a markup language used to store and transport data in a structured, human-readable, and machine-readable format. platform and language independent. used to exchange data between applciaton.
+governed by w3c
+
+we can use 2 types of element:
+ 1) simple element(element that represent data directly)
+ 2) compound element(eleement which represnt child element)
+✅ Example:
+<Student>  -------------> compound eleement containing other elements
+    <Name>Ankur Verma</Name>--------> simple element
+    <RollNo>101</RollNo>
+    <Branch>Information Technology</Branch>
+</Student>
+👉 This stores structured data about a student — not for displaying (like HTML), but for data exchange.
+
+
+
+🔄 Key Features:
+➤ Self-descriptive – Tags describe the data.
+➤ Custom tags – You can define your own (unlike HTML’s fixed tags).
+➤ Platform-independent – Works across systems and languages.
+➤ Hierarchical structure – Data stored in parent–child format.
+➤ Supports validation – You can define structure rules using:
+➤ DTD (Document Type Definition)
+➤ XSD (XML Schema Definition)
+
+🔄 Common Uses:
+➤ Configuration files (e.g., web.xml in Java web apps)
+➤ Data exchange between systems (SOAP APIs, web services)
+➤ Document storage (e.g., Office files internally use XML)
+➤Serialization (saving objects in XML format)
+
+
+🔷 JAXB (Java Architecture for XML Binding) — also called JAX-B API
+✔️ JAXB is a Java API that allows you to convert Java objects into XML (marshalling) and XML back into Java objects (unmarshalling) easily.
+to perform marshalling and unmarshalling we need to create Binding class.
+Bininding cls mns cls which represnt XML structure.
+
+
+✔️ It’s part of the Jakarta / Java EE (formerly JAX-B) stack and simplifies XML handling in Java applications — no manual parsing required.
+
+Upto Java 1.8 JAXB was part of the Java SE(jdk) platform but removed from Java 1.9 version if you want to use should have a jax-b dependency.
+
+🔄 Core Operations:
+1️⃣ Marshalling: Converts Java objects into XML.
+2️⃣ Unmarshalling: Converts XML into Java objects.
+3️⃣ Binding: Maps Java classes to XML elements and attributes.
+4️⃣ Validation: Validates XML against a schema.
+5️⃣ Schema Generation: Generates XML schemas from Java classes.
+
+✅ Example: 1️⃣ Create a java class
+import jakarta.xml.bind.annotation.XmlElement;
+import jakarta.xml.bind.annotation.XmlRootElement;
+
+@XmlRootElement(name = "student") -> this reprsnt this is binding class i.e (XML mapped)
+public class Student {
+    private String name;
+    private int rollNo;
+
+    // Default constructor (required by JAXB)
+    public Student() {}
+
+    public Student(String name, int rollNo) {
+        this.name = name;
+        this.rollNo = rollNo; 
+    }
+
+    @XmlElement
+    public String getName() {
+        return name;
+    }
+
+    @XmlElement
+    public int getRollNo() {
+        return rollNo;
+    }
+}
+
+2️⃣ Marshalling(Java --> XML)
+import jakarta.xml.bind.JAXBContext;
+import jakarta.xml.bind.Marshaller;
+
+public class MarshallExample {
+    public static void main(String[] args) throws Exception {
+        Student s = new Student("Ankur Verma", 101);
+        JAXBContext context = JAXBContext.newInstance(Student.class);
+        Marshaller marshaller = context.createMarshaller();
+        marshaller.setProperty(Marshaller.JAXB_FORMATTED_OUTPUT, true);
+        marshaller.marshal(s, System.out); // prints XML to console
+    }
+}
+✅ Output XML:
+<student>
+    <name>Ankur Verma</name>
+    <rollNo>101</rollNo>
+</student>
+
+3️⃣ Unmarshalling(XML --> Java)
+import jakarta.xml.bind.Unmarshaller;
+import java.io.File;
+
+public class UnmarshallExample {
+    public static void main(String[] args) throws Exception {
+        JAXBContext context = JAXBContext.newInstance(Student.class);
+        Unmarshaller unmarshaller = context.createUnmarshaller();
+        Student s = (Student) unmarshaller.unmarshal(new File("student.xml"));
+        System.out.println(s.getName() + " - " + s.getRollNo());
+    }
+}
+✅ Output:
+Ankur Verma - 101
+
+🔄 Real-World Use Cases:
+➤ Converting XML payloads in SOAP web services
+➤ Reading/writing config files in XML
+➤ Data exchange between Java systems via XML
+➤ Used in Spring Boot (for XML-based request/response mapping)
+
+
+🔷 JSON (JavaScript Object Notation)
+Json standsfor java script object notation.
+represnt data in k-v format.
+lightweight, interoperable(platform and language independent),
+use json structure to exchange data from one application to another.
+compared to XML , json will use less memory.
+
+to work with JSON dta we have below 3rd party API's
+
+1) Jackson(defualt in springboot)
+2) Gson
+using above api we can convert java obj  to JSON and json to java object.
+
+
+ ➤Serialization : convert java object to json
+ ➤Deserialization : convert json to java object
+maven project creation->
+   add dependency as Jackson-databind 
+   <dependency>
+      <groupId>com.fasterxml.jackson.core</groupId>
+      <artifactId>jackson-databind</artifactId>
+      <version>2.12.5</version>
+   </dependency>
+
+In binding package
+class Passenger{
+    private String name;
+    private String from;
+    private String to; 
+    private String gender;
+    //getter and setters
+}
+
+class JavaToJson{
+    main(String[] args) throws Exception {
+        Passenger p = new Passenger("Ankur Verma", "Delhi", "Mumbai", "male");
+        //aother way :
+        p.setName("Ankur Verma");
+        p.setFrom("Delhi");
+        p.setTo("Mumbai");
+        p.setGender("male");
+        //in jackson api , there is a class called ObjectMapper
+        ObjectMapper mapper = new ObjectMapper();
+        String json = mapper.writeValueAsString(p);
+        System.out.println(json);
+        
+    }
+}
+json file will be creatd in the form of k-v pair
+{
+    "name": "Ankur"
+    "from":"Delhi"
+    "to" :"mumbai"
+    "gender": "Male"
+}
+
+//convert back json to java.
+class JsonToJava{
+    main(){
+        ObjectMapper mapper = new ObjectMapper();
+        Passenger p = mapper.readValue(new File("passenger.json"), Passenger.class);
+        sout(p);
+    }
+
+}
+
+Jackson API provided method to perform operation java with json
+
+ObjectMapper mapper = new ObjectMapper();
+mapper.writeValue(new File("person.json"), personObj);
+Person p = maper.readValue(new File("person.json"), Person.class);
+
+
+==============
+gson :
+====================
+
+add dependency from mvn in pom.xml
+and in the java class 
+Gson gson = new Gson();
+String json = gson.toJson(personObj);-> convert toJson
+
+gson.fromJson(json, Person.class);-> convert fromJson
+
+============================
+HTTP protocols
+============================
+
+HTTP act as mediator between client and server.
+it is a stateless protocol.will treat every req as new req.
+1)HTTP methods
+     -Get => to get data from server/resource/provider to client
+     -Post => to send data from client to server
+     -Put => to update data at server
+     -Delete => to delete data from server 
+Our restAPI method should be bineded to HTTP protocol methods
+  eg : there is one method suppose :
+      getTicketData()---> HTTP GET method ---> @GetMapping
+      bookTicket()---> HTTP POST method ---> @PostMapping          
+      updateProduct(..) ---> HTTP PUT method ---> @PutMapping
+      deleteProduct()---> HTTP DELETE method ---> @DeleteMapping
+
+2)Http status codes
+   HTTP status code will be sent by server to client in the response.
+   HTTP  status code will indicate how server processed our request
+   1) 1XX -> Informational status code
+   2) 2XX -> Success status code
+   3) 3XX -> Redirection status code
+   4) 4XX -> Client error status code
+   5) 5XX -> Server error status code
+
+
+3)HTTP Request :   
+    Request line(HTTP method + req url)
+    req  Header(metadata)
+       eg : Content-Type = applciaton/json
+            accept = application/json
+            authentication = uname : pwd
+            token :jicf]f 
+            
+    req Body(payload)
+       eg : xml or json data
+4) HTTP response
+    response line(HTTP status code + status msg)
+      eg ; 200 ok
+    response Header(Meta data)
+
+       Content-Type = application/json
+       content-length = 123
+       Date : mm/dd/yyyy
+    response Body(payload)
+       eg : xml or json data
+
+lec : 47
+====================
+
+ REST API Development
+=====================
+
+it is very simple to develop REST API using spring boot.
+Spring boot provider 'web-starter' to develop both web ans distributed
+web-starter will provide tomcat as default embedded  server
+
+1) create spring-strter project with below dependency
+
+<dependency>
+    <groupId>org.springframework.boot</groupId>
+    <artifactId>spring-boot-starter-web</artifactId>
+</dependency> 
+
+2) xreate rest controller class using @RestController to handle req and response.
+ 3) write the required method and bind them to HTTP Protocol request
+ 4) run  the boot application (run in embedded tomcat server)
+ 5) test the rest api using postman tool.
+
+ return type of method in controller layer should be either ResponseEntity<>  (it is optional ,required when you want custom to send custom status code) or String.
+
+
+ project name : restapi ( in intellij , d:ashokIt:restapi)
+
+ through this project , we got to know that we dont need jackon or anything to convert manually java to json and json to java. it will be automatically converted by spring boot. whe you will send request it postman , you will get output as json file /xml file.
+
+
+ Media Types
+ ======================
+
+ consumes : it represnts in which format REST API method can take input.
+ produces:It represents in which format REST API method can provide output.
+ Content-Type Header: In which format client sending data to REST API
+ Accept Header: it represnt in which format client expecting response from the rest api.
+
+ @XmlRootElement is used for binding class annotation.
+ also , in customercontroller ,return type is customer which makes it loosely coupled to xml or json.instead of jackson which make it tighlty coupled.
+
+
+lec :49
+=================
+
+Requirement : Develop REST API for to book train tickets. It  should contain 2 endpoints.
+1) book ticket - POST request
+     Input : Passanger details
+     Output : Ticket details
+
+     consumes : xml and json
+     produces : xml and json
+2) get ticket details - GET request
+     Input : Ticket ID
+     Output : Ticket details
+
+     produces : xml and json
+
+Development procedure :
+
+1) create spring boot application with belowdependencies
+       a) web-starter
+       b) lombok
+       c)devtools
+2) create request and response  binding classes.
+3)create REST controller class with required methods
+4) Bind rest controller method to HTTP req methods
+5) Run our applciaton with embedded server
+6) Test with postman
+
+Now suppose this above application is formed(named : irctc)
+it will act as provider for MMT app(consumer, client), what are the things that are req for requesting :
+
+1) endpoint url
+2) request method
+3) i/p , o/p
+4)media type
+
+so each appication has its doc(created using swagger) which need to be shared to client for all the required data.
+
+Swagger
+==================
+
+Swagger is a open source framework(third party library) which is used to create documentation for REST API.  
+In distributed applciaton, 2 actors will be availabile:
+1) provider , 2) consumer 
+provider will be developed by one company
+consumer will be developed by another company
+
+if consumer wants to access provider , consumer side dev team shuold know provider Information.
+api url , opertaions provider having, binded to which req type , what input provider expecting from the client. what op provider will give to consumer.
+which data form provider will support for ip and op ?
+Note : if consumer side dev team having all the above information , then only they can start consumer side development.
+Provider should provide the api documentation to consumer side
+
+Steps to add swagger documentation for REST API
+================================
+
+1) Add swagger and swagger ui dependepcies in project pom.xml
+2)  Create swagger configuration class to generate documentation
+3) run the application and access swagger documentation.
+
+<dependency>
+    <groupId>org.springdoc</groupId>
+    <artifactId>springdoc-openapi-starter-webmvc-ui</artifactId>
+    <version>2.5.0</version>
+</dependency>
+
+@Configuration
+@EnableSwagger2
+public class SwaggerConfig {
+     @Bean
+     public Docket apiDoc() {
+         return new Docket(DocumentationType.SWAGGER_2)
+                 .select()
+                 .apis(RequestHandlerSelectors.basepackage("com.isha.rest"))
+                 .paths(PathSelectors.any())
+                 .build();
+     }
+}
+
+if not running add pathMatcher in properties
+spring.mvc.pathmatch.matching-strategy = ANT_PATH_MATCHER
+
+to check in browser 
+localhost:8080/swagger-ui.html#/ -UI documentation
+localhost:8080/v2/api-docs - Json documentation
+
+Note : Using swagger we can test REST API functionaltiy just like POSTMAN.
+
+lec : 51
+================
+How to deploy appication in AWS
+=======================================
+step 1 :
+=====================
+create ec2 instance in AWS
+install MobaxTerm
+use public ip address and ssh into ec2 instance
+add pem file into it 
+and then click ok
+
+step 2 
+================
+In your project :
+in the pom.xml add this
+<build>
+   --add below final name
+        <finalName>jobapp</finalName>
+		<plugins>
+            <plugin>
+                <groupId>org.springframework.boot</groupId>
+                <artifactId>spring-boot-maven-plugin</artifactId>
+            </plugin>
+        </plugins>
+    </build>
+and run in the terminal :
+ mvn clean install
+ mvn spring-boot:run
+
+after running , in the target folder of project , there will be jobapp.jar file.
+
+step 3 : 
+================
+in mobaxterm , upload jar file , and run it
+java -jar jobapp.jar 
+if java is not available run :
+sudo yum install java
+then run :
+java -jar jobapp.jar
+once deploy , your project is avaivale and can be checked using public ip address of ec2 instance.
+
+Rest Client Development 
+====================================
+
+the application which is accessing other application is called rest client.
+In  Springboot , we can develop Rest client in 3 ways :
+
+1) RestTemplate(support only synchronus(wait))
+2) WebClient(introduced in spring 5.x version) -support both synchronus + asynchronus(don’t wait)
+3) FeignCLient interface(spring cloud)
+
+Suppose i want to create make my trip app(client):
+pov : already i have IRCTC-API in the aws cloud(provider)
+
+UI(book tct)-> controller -> service((we can use either rest template of webclient))
+service will request to IRCTC API (as a passenger from the UI )and get the response of  ticket details.
+
+
+
+How to connect client to provider(IRCTC-API) ?
+==============================================
+
+create project mmt:
+add basic dependency : devtools , jasper,web,lombok
+binding class : 
+package : request , class : Passenger
+package : response , class : ticket
+
+@Data
+In passenger class , add all the attribute which is in IRCTC:
+   doj , fname , lname,from,to ,trainNum 
+
+@Data
+In Ticket class , add all the attribute which is in IRCTC:
+  Ticketid ,from, to, ticketStatud, tktCost , trainNum
+
+Controller :
+
+@controller
+
+Class MmtController {
+    @Autowired
+    private MmtService mmtService;
+    @GetMapping("/")
+    public String showForm(Model model){
+        return "index";
+    }
+
+    @PostMapping("/bookTicket")
+    public String bookTicket( Passenger request, Model model){
+        Ticket ticket = mmtService.processTicketBooking(request);
+        model.addAttribute("ticket", ticket);
+        return "success";
+    }
+   
+}
+
+
+webApp/views/index.jsp
+
+<body>
+    <form action = "bookTicket" method = "POST">
+        <table>
+          <tr>
+             <td> Name :   </td> 
+             <td> <input type = "text" name = "name"> </td>
+           </tr>
+          
+           <tr>
+             <td> DOJ :   </td>
+             <td> <input type = "date" name = "doj"> </td>
+           </tr>
+           <tr>
+             <td> From :   </td>
+             <td> <input type = "text" name = "from"> </td>
+           </tr>
+           <tr>
+             <td> To :   </td>
+             <td> <input type = "text" name = "to"> </td>
+           </tr>
+           <tr>
+             <td> Train Number :   </td>
+             <td> <input type = "text" name = "trainNum"> </td>
+           </tr>
+           <tr>
+             <td> <input type = "submit" value = "Submit"> </td>
+           </tr>
+        </table>
+    </form>
+</body>
+
+//success.jsp
+<body>
+    <table>
+        <tr>
+            <td> Ticket Id : </td>
+            <td> <span th:text="${ticket.ticketId}"></span> </td>
+        </tr>
+        <tr>
+            <td> From : </td>
+            <td> <span th:text="${ticket.from}"></span> </td>
+        </tr>
+        <tr>
+            <td> To : </td>
+            <td> <span th:text="${ticket.to}"></span> </td>
+        </tr>
+        <tr>
+            <td> Status : </td>
+            <td> <span th:text="${ticket.ticketStatus}"></span> </td>
+        </tr>
+        <tr>
+            <td> Cost : </td>
+            <td> <span th:text="${ticket.tktCost}"></span> </td>
+        </tr>
+    </table>
+</body>
+
+
+In service :
+@service
+public class MmtService {
+    private static final String IRCTC_ENDPOInt = "http://3.110.0.1:8080/ticket";
+    public Ticket bookTicket(Passenger request){
+        //call IRCTC API
+        RestTemplate restTemplate = new RestTemplate();
+        ResponseEntity<Ticket> rt = restTemplate.postForEntity(IRCTC_ENDPOInt, request, Ticket.class);
+        int statusCodevalue = ResponseEntity.getStatus().value();
+        if(statusCodevalue == 200){
+            return rt.getBody();
+        }
+        Ticket ticket = rt.getBody();
+        return ticket;
+    }
+}
+
+Note it is ot recommended to hardcode java code so url will be availabile in properties as 
+irctc.endpoint.book_ticket = http://3.110.0.1:8080/ticket
+irctc.endpoint.get_ticket = http://3.110.0.1:8080/ticket/{ticketId}
+
+
+and in the serive use value 
+@value("${irctc.endpoint.book_ticket}")
+private String IRCTC_ENDPOInt1;
+
+
+lec : 54
+==================
+
+webclient
+=========================
+
+webClient is a predefined interface introduced in Spring 5.x version
+
+using webClient interace we can develop Rest client logic as well
+as webclient support both sync and async api calls. 
+
+sync : Blocking thread(after sending request we have to wait for response)
+async : Non blocking thread(after sending request we dont have to wait for response)
+
+RestTemplate(C) : spring-boot-starter-web
+webClient(I): spring-boot-starter-webflux
+
+service class usign webClient
+@service
+public class MmtService {
+    private static final String IRCTC_ENDPOInt = "http://3.110.0.1:8080/ticket";
+    public Ticket bookTicket(Passenger request){
+        //call IRCTC API
+        WebClient webClient = WebClient.create(); //get client instance
+        Ticket ticket = webClient.get() //represent HTTP get request
+        .uri(IRCTC_ENDPOInt) //endpoint url
+        .accept(MediaType.APPLICATION_JSON) //accept json format
+        .retrieve() //take response from response body
+        .bodyToMono(Ticket.class)// bind response body to java object
+        .block();//make sync call
+        if(ticket != null){
+            return ticket;
+        }
+        return null;
+        
+    }
+    public Ticket provessTicektBooking(Passenger passenger){
+        //call IRCTC API
+        WebClient webClient = WebClient.create(); //get client instance
+        Ticket ticket = webClient.post() //represent HTTP post request
+        .uri(IRCTC_ENDPOInt) //endpoint url
+        
+        .body(BodyInserters.fromValue(passenger)) //pass request body
+        .header("Content-Type", "application/json") //set header
+        .accept(MediaType.APPLICATION_JSON) //accept json format
+        .retrieve() //take response from response body
+        .bodyToMono(Ticket.class)// bind response body to java object
+        .block();//make sync call
+        if(ticket != null){
+            return ticket;
+        }
+        return null;
+        
+    }
+}
+//for async :
+
+In the main :
+psvmain(){
+    ConfigurableApplicationCOntext context = SpringApplication.run(Application.class, args);
+    MMTService mmtService = context.getBean(MMTService.class);
+    mmtService.getTicketInfoAsync(101);
+}
+
+class MMTService{
+    @value("${irctc.endpoint.book_ticket}")
+    private static final String IRCTC_ENDPOInt ;
+    public void getTicketInfoSync(Integer TicketId){
+        WebClient webClient = WebClient.create(); //get client instance
+        String response = webClient.get() //represent HTTP get request
+        .uri(IRCTC_ENDPOInt,TicketId) //endpoint url
+        .accept(MediaType.APPLICATION_JSON) //accept json format
+        .retrieve() //take response from response body
+        .bodyToMono(String.class)// bind response body to java object
+        .block();//make sync call
+    }
+    public void getTicketInfoAsync(Integer TicketId){
+        WebClient webClient = WebClient.create(); //get client instance
+        String response = webClient.get() //represent HTTP get request
+        .uri(IRCTC_ENDPOInt,TicketId) //endpoint url
+        .accept(MediaType.APPLICATION_JSON) //accept json format
+        .retrieve() //take response from response body
+        .bodyToMono(String.class)// bind response body to java object
+        .subscribe(response -> handleResponse(response));
+       
+    }
+
+    public void handleResponse(String response){
+        System.out.println(response);
+    }
+    
+
+
+
+}
+
+
+lec : 55
+==========================
+
+Spring Data Rest
+======================
+
+revise Data JPA : relieve from ddefinig each funtion (query)
+
+=> used to simplify restAPI development 
+we no need to create Rest controller to perform crud operation with db table
+
+=> Spring data rest provides predefined rest controller to perform crud operation with db table
+
+
+use REST repositories as dependecy in pom.xml
+<dependency>
+    <groupId>org.springframework.boot</groupId>
+    <artifactId>spring-boot-starter-data-rest</artifactId>
+</dependency>
+
+entity 
+
+@Entity
+@Table(name = "book_tbl")
+@Data
+class Book{
+    @Id
+    private Integer id;
+    private String name;
+   
+    private Integer price;
+   
+
+}
+
+Repository
+ Interface :
+
+
+@RepositoryRestResource(path = "books")
+interface BookRepository extends JpaRepository<Book, Integer>{
+    public List<Book> findByNameContaning(@Param("name") String name);
+
+}
+ 
+
+now in postman , using post method by path as localhost:8080/books you can add data directly
+
+localhost:8080/books/search/findByNameContaning?name=java
+
+
+@Configuration
+public class MyDataRestConfig implements RepositoryRestConfigurer{
+   @Override
+   public void configureRepositoryRestConfiguration(RepositoryRestConfiguration config, CorsRegistrt cors) {
+      HttpMethod[] theUnsupportedActions = {HttpMethod.PUT, HttpMethod.POST};
+       config.getExposureConfiguration().forDomainType(Book.class)
+       .withItemExposure((metdata, httpMethods) -> httpMethods.disable(theUnsupportedActions))
+       .withCollectionExposure((metdata, httpMethods) -> httpMethods.disable(theUnsupportedActions));
+      
+   }
+}
+
+lec : 56
+==================
+
+REST API Exception handling
+==================  
+
+Exception means unexpected situation
+when exception occur then our program will terminate abnormally.
+As a developer we should handle exception to achieve graceful termination of our application.
+To achieve graceful termination of our application we need to use Exception handler.
+
+In springBoot , we can handle exception in 2 ways :
+1) Local Exception Handling
+2) Global Exception Handling
+
+
+Steps to implements Exception handling in springBoot
+================================================
+
+1) Create Boot application with web starter 
+2) Create RestController with required method
+3) Create User defined Excpetion class
+4) Ceate ExceptionInfo binding class 
+5)Create Rest COntroller advice to handle global exception.
+
+
+dependency : lombok,,springboot devtools,spring web
+
+package Rest :
+
+class CustomerRestController{
+
+    @GetMapping("/customers/{customerId}")
+    public Customer getCustomer(@PathVariable Integer customerId){
+        if(customerId >= 100){
+            return "John"
+        } else {
+            throw new CustomerNotFoundException("Customer not found");
+        }
+    }
+}
+
+
+class CustomerNotFoundException extends RuntimeException{
+    public CustomerNotFoundException(){
+       
+    }
+    public CustomerNotFoundException(String message){
+        super(message);
+    }
+} 
+//the above method is not proper method.-> Local Exception handling : when exception handled within controller class
+
+
+//Global Exception Handler
+=======================================
+@Data
+class ExceptionInfo{
+    private String message;
+    private Integer errorCode;
+    private LocalDateTime exceptionTime;
+    
+    public ExceptionInfo(String message, Integer errorCode){
+        this.message = message;
+        this.errorCode = errorCode;
+    }
+    
+    public String getMessage(){
+        return message;
+    }
+    public Integer getErrorCode(){
+        return errorCode;
+    }
+    public LocalDateTime getExceptionTime(){
+        return exceptionTime;
+    }
+}
+
+
+@RestControlerAdvice => used to handle rest api exception(global)
+class AppExceptionHandler{
+   public ResponseEntity<ExceptionInfo> handleCustomerNotFoundException(CustomerNotFoundException ex){
+       ExceptionInfo exceptionInfo = new ExceptionInfo(ex.getMessage(), 404,LocalDateTime.now());
+       return new ResponseEntity<ExceptionInfo>(exceptionInfo,HttpStatus.NOT_FOUND);
+   }
+}
+
+
+REST Architecture Principle
+===============================
+
+REST :Representation state transfer
+
+1) client server architecture(B2B)
+2) NO state /session Management
+3) Unique Addressability
+4) Map REST API endpoint to HTTP Method
+5) MediaType Representation(consumes , produces and content type , Accept)
+6) HATEOS (Hypermedia as the engine of application state) -BYDEFAULT availabile in REST API
+
+HATEOS
+====================
+
+one of the rest architecture Principle 
+used to send response along with hyperlinks for related data
+
+eg :
+ {
+    "id": 1,
+    "name": "John",
+    "links": [
+        {
+            "rel": "self",
+            "href": "http://localhost:8080/customers/1"
+        },
+        {
+            "rel": "orders",
+            "href": "http://localhost:8080/customers/1/orders"
+        }
+    ]
+}
+ 
+ In springboot , we have HATEOS starter to develop REST API with HATEOS support.
+ 
+ dependency : spring-boot-starter-hateoas
+
+
+ REST_HATEOS(project) :
+
+ @Data
+ @AllArgsConstructor
+ @NoArgsConstructor 
+  binding .User extends RepresentationModel<User>{ 
+      private Integer id;
+      private String name;
+      private String email;
+      private String phno;
+      public void setName(String name){
+          this.name = name;
+      }
+      public void setEmail(String email){
+          this.email = email;
+      }
+      public void setPhno(String phno){
+          this.phno = phno;
+      }
+      public String getName(){
+          return name;
+      }
+      public String getEmail(){
+          return email;
+      }
+      public String getPhno(){
+          return phno;
+      }
+  }
+
+ 
+  @RestController
+  class UserRestController{
+
+      @GetMapping("/users/{userId}")
+      public ResponseEntity<User> getUser(@PathVariable Integer userId){
+          
+            User user =  new User(1,"John","email","phno");
+            user.add(linkTo(methodOn(UserRestController.class).getUser(userId)).withSelfRel()); -> create hyperlinks 
+            return new ResponseEntity<User>(user,HttpStatus.OK);
+      }
+  }
+
+lec : 58 
+====================
+
+Actuators :
+used for providing production ready features for the application.
+we can manage and monitor our application.
+health of our application
+how many beans loaded in our application
+how many request handled by our application
+what config props loaded  by our application
+what is heap info of our application
+how many thread running in our appication
+how many url mapping availabile in our application
+
+dependecy : spring-boot-starter-actuator
+
+
+we can also create custom actuator:
+Spring Boot provides a dedicated annotation: @Endpoint.
+
+✔ Example 1 — Simple "Hello" Custom Endpoint
+import org.springframework.boot.actuate.endpoint.annotation.Endpoint;
+import org.springframework.boot.actuate.endpoint.annotation.ReadOperation;
+import org.springframework.stereotype.Component;
+
+@Component
+@Endpoint(id = "hello")
+public class HelloEndpoint {
+
+    @ReadOperation
+    public String hello() {
+        return "Hello from Custom Actuator!";
+    }
+}
+
+
+Now your custom endpoint is available at:
+
+http://localhost:8080/actuator/hello
+
+🚀 Step 3: Expose the Custom Endpoint
+
+By default, custom endpoints are not exposed over HTTP.
+
+Add this to application.properties:
+
+management.endpoints.web.exposure.include=*
+
+
+or expose only your endpoint:
+
+management.endpoints.web.exposure.include=hello
+
+✅ Supported Operations
+
+Spring Boot Actuator custom endpoints support 3 operations:
+
+✔ Read operation → GET
+@ReadOperation
+public String read() { ... }
+
+✔ Write operation → POST
+@WriteOperation
+public String write(@Selector String value) { ... }
+
+✔ Delete operation → DELETE
+@DeleteOperation
+public String delete() { ... }
+
+⭐ Example 2 — Custom Endpoint with Parameters
+@Component
+@Endpoint(id = "status")
+public class StatusEndpoint {
+
+    @ReadOperation
+    public Map<String, Object> getStatus() {
+        return Map.of(
+                "service", "Payment Service",
+                "status", "RUNNING",
+                "timestamp", LocalDateTime.now().toString()
+        );
+    }
+}
+
+
+Hit:
+
+GET /actuator/status
+
+⭐ Example 3 — Custom Endpoint With @Selector (Path Variable)
+@Component
+@Endpoint(id = "user")
+public class UserEndpoint {
+
+    @ReadOperation
+    public Map<String, String> getUser(@Selector String id) {
+        return Map.of(
+                "userId", id,
+                "status", "active"
+        );
+    }
+}
+
+
+URL:
+
+GET /actuator/user/101
+
+=================================
+lec : 59 
+=======================
+
+Monolith vs Microservices :
+Monolithic Architecture:
+Single codebase and build.
+Runs as one process.
+Tight coupling between components.
+Shared database for the whole app.
+
+monolitic :
+ui -> business logic -> data interface -> db 
+
+if we develop all the functionaltiies in single project then it is called as monolith architecture based application.
+we will package our application as a jar/war to deploy into server.
+As monolith application contain all functionaltiies , it will become fat jar/war.
+adv :
+Simple to develop
+everything is availabile at one place
+configuration req only once.
+
+disadv :
+single point of failure
+dependecy among functionalities
+maintanence is difficult
+entire project deployment
+
+
+Microservices Architecture:
+Divide and conquer.
+Multiple codebases and builds.
+Runs as multiple processes.
+Loose coupling between components.
+Shared database for the whole app.
+
+not a frameowrk , not an specification api , 
+it is an architectural design pattern
+
+will divide project functionaltites into several Rest API's
+
+adv :
+lossely coupling
+easy to maintain
+faster development
+quick deployment
+faster releases
+less downtime
+technology independent
+
+disadv :
+1) Bounded context 
+2) Lot of configuration
+3) visiblity
+4) pack of cards
+
+Microservices Architecture
+============================
+
+dont have any fixed architecture , people are customizing acrding to there project requirement
+
+Most of the project will use below component :
+
+1) Service Registry(Eureka server)
+2) Services(ReSt API)
+3) Interservice communication(FeignCLient)
+4) API Gateway(Zuul Proxy)
+5) API  server
+6) zipkin
+
+Service Registry(Eureka server)
+=====================
+Service Registry acts as  a db of services availabile in the project.
+it provides detail of all the services which are registered with service registry.
+we can identify how many services available in our project.
+we can identify how many instances availabile for each service.
+we can use "Eureka server" as service registry.
+eureka server provided by 'spring cloud netflix" library
+
+
+Services 
+==============
+
+Services means restAPI / microservices
+services contain backend business logic.
+In the project , some services will interact with db.
+some services will interact with third party REST API (external communicattion)
+some services will interact with another service (interservice communication).
+for Interservice communication , we will use Feign CLient
+to distribute the load , we can run one service with multiple instances.(load balancer)
+
+note :we will registr every service with service registry.
+
+API Gateway(Zuul Proxy)
+======================
+
+API gateway is used to manage our backeend apis for the project.
+API Gateway act as a mediator between end users and backeend apis
+api gateway can contain filter logic to decide request processing.(Authenctication)
+API Gateway will contain routing logic (which request should go which restAPI)
+API gateway also will be registered with service registry.
+Spring cloud gatway can be used as API gateway.
+
+Admin server
+==================
+
+Admin server is used to manage our backeend apis actuator endpoints at one place.
+Our backend api will be registered with admin server
+Admin server will provide user Interface to monitor our backeend apis(apic actuator endpoints)
+Admin server can be used to monitor our backeend apis.
+
+Zipkin server
+==================
+Zipkin server is used for distributed log tracing
+using this we can monitor which api is taking more time to process our request.
+
+
+lec : 60
+==================
+Mini Project implementation using Microservices architecture  :
+=============================================================
+
+STOCK - PRICE -API : it will maintain company stock price details in db table.
+I/p : company name 
+o/p : company stock price details
+
+sample data :
+TCS : 30000
+Infosys : 40000
+Wipro : 50000
+
+stock price calc api : it will calculate stock price based on company name and quantity
+I/p : company name and quantity
+o/p : total stock cost
+
+Note : to calculate total stock cost , stock price calc api should get company stock price from stock price api(inter service communication)
+
+
+steps to develop service registry applciaton(eureka server) :
+=======================================================
+1) create serivce registry application with below dependecy :
+<dependency>
+    <groupId>org.springframework.cloud</groupId>
+    <artifactId>spring-cloud-starter-netflix-eureka-server</artifactId>
+</dependency>
+
+2) configure @EnableEurekaServer in Application class
+3) configure below properties in application.properties file :
+server.port=8761
+eureka.client.register-with-eureka=false
+eureka.client.fetch-registry=false
+
+Note : if service -registry project port is 8761 then client can discover service-registry and will register automatically with serivce registry..if service registry project is running on any other port number then we have to register client manually.
+
+steps to create spring boot admin server 
+========================================
+
+1) create boot application with below dependecy:
+ a) web -starter 
+ b) devtools
+ c) admin - server(codecentric)
+
+2) configure @EnableAdminServer in Application class
+3) configure port number and run the applciaton(can provide any port)
+
+steps to create spring boot zipkin server
+=========================================
+
+run : curl -sSL https://zipkin.io/quickstart.sh | bash -s     -> in the cmd
+
+run : java -jar zipkin.jar     -> in the cmd
+
+run : http://localhost:9411/zipkin/    -> in the browser
+
+
+
+steps to develop Greet API 
+===============================
+add dependenci:
+  -eureka discovery client
+  -starter web
+  -devtools
+  -actuator
+  -sleuth
+  -zipkin
+  -admin client
+
+2) configure @EnableDiscoveryClient in Application class
+3) create rest controller with req method
+4) Configure below properties in application.properties file :
+
+server.port=9090
+management.endpoints.web.exposure.include=*
+spring.boot.admin.client.url=http://localhost:8080/
+eureka.client.serviceUrl.defaultZone=http://localhost:8761/eureka
+
+
+steps to develop welcome api  and then will do intercommunication
+==================================
+
+we are using feign client to call other service(greet) - inter communication
+add dependenci:
+  -eureka discovery client
+  -starter web
+  -devtools
+  -actuator
+  -sleuth
+  -zipkin
+  -admin client
+  -feign cleint
+
+2) configure @EnableDiscoveryClient and @EnableFeignClients in Application class
+3) create feignclient to access greet api
+
+@FeignCLient(name = "greetAPI")
+public interface GreetAPIClient {
+    @GetMapping("/greet/{name}")
+    String greet(@PathVariable("name") String name);
+}
+
+OR 
+
+@FeignClient(name = "greetAPI")
+public interface GreetFeignClient {
+    @GetMapping("/greet")
+    public String invokeGreetApi();
+}
+Inside controller :
+
+@RestController
+public class WelcomeRestController {
+    @Autowired
+    private GreetFeignClient greetFeignClient;
+    @GetMapping("/welcome")
+    public String getWelcomeMsg(){
+        String greetMsg = greetFeignClient.invokeGreetApi();
+       String welcomeMsg = "welcome to microservices";
+
+       return greetMsg + " " + welcomeMsg;
+    }
+
+
+}
+lec : 62
+
+Load Balancer
+=============================
+
+distribute application load to multiple server to reduce burdern.
+whenever RPM(request per minute) is high then we need to use load balancer.
+
+here we will create instances of server which will be connected to load balancer.
+and load balancer will distribute load to these instances in a round robin manner.
+
+Note : when we run application on single server then it may not handle huge load.
+when many requests are coming on single server then it may overload the server and our server may crash ans app will go down
+
+Note : when application is running on multiple server then we will call them as instances
+
+Load balancing will happen using Ribbon(part of feign client)
+
+try to achieve it in intellij 
+
+================================
+lec : 63:
+==========================
+
+API Gateway:
+======================
+
+any endusers want to access backend api then api gateway come into picture .
+they cant access directly backend api, for all the backend api , there is one entry gateway which is api gateway in our microservices architecture
+api gateway is used to manage all the backend api of our application
+api gateway act as a mediator between end users and backeend apis
+api gateway can contain filter logic to decide request processing.(Authenctication)
+filters are used to ececute some logic before request provessing and after request processing.
+API Gateway will contain routing logic (which request should go which restAPI)
+API gateway also will be registered with service registry.
+Spring cloud gatway can be used as API gateway.
+
+In spring CLoud , we have 2 way to create api gateway :
+
+ 1) zuul proxy(old)
+ 2) spring cloud gateway(latest)
+
+zuul proxy is deprecated now we will use spring cloud gateway
+
+working with spring cloud gateway :
+================================
+
+1) create boot application with below dependecy:
+ a) web -starter 
+ b) devtools
+ c) cloud -gateway
+ d) eureka discovery client
+
+2) configure @EnableDiscoveryClient in Application class
+3) Configure API gateway routing in applciaton.properties file like below 
+
+  spring.cloud.gateway.routes[0].id=greetAPI
+  spring.cloud.gateway.routes[0].uri=http://localhost:9090/greet/{name}
+  sping.cloud.gateway.discovery.locator.enabled=true
+  spring.cloud.gateway.discovery.locator.lowerCaseServiceId=true
+  spring.cloud.gateway.routes[0].predicates[0]=Path=/greet/{name}
+  server.port : 3333
+
+filter class in api gatway application:
+
+//we can get the all request using ecxchange object
+class MyFilter implements GlobalFilter {
+    @Override
+    public Mono<Void> filter(ServerWebExchange exchange, GatewayFilterChain chain) {
+        ServerHttpRequest request = exchange.getRequest();
+        HttpHeaders headers = request.getHeaders();
+        headers.KeySet().forEach(key -> System.out.println(key + ":" + headers.getFirst(key)));
+        return chain.filter(exchange);
+    }
+}
+
+
+lec : 64
+===================
+sleuth and zipkin 
+============================
+
+Microservices application means several REST API will be available 
+As part of application execution one RestAPI can communicate with another RestAPI.
+When we send request from UI , it will process by multiple REST API with interservice communication.
+
+
+**How can we understand which rest api is taking more time to process our request**
+ if we add sleuth dependency in REST API then it will add span - id and trace - id for log messages.
+ for every request once span-id will be generated by sleuth
+ if one request is processing multiple rest api then sleuth will use same span - id for rest API to generate log message.
+ trace - id is specific to one rest api
+ By using span -id and trace  id we can understand which rest api is taking more time to process our request.
+ to monitor span - id and trace - id details we will  use zipkin server .
+ zipkin server is providing UI to monitor all the detail
+
+ by Using sleuth and zipkin we can achieve distributed log tracing.
+
+
+ Now sleuth is deprecated , zipkin is used pnly for tacing.
+
+ lec - 65
+ ===================
+
+ Cloud c0nfig server
+ ===========================
+
+ used to externalize application properties.
+
+ AS of now we are cofiguring application properties in application.properties  or applciaton.yml file.
+ application.properties or Application.yml file will be packaged along with our application.
+
+ if we want to make any changes to application properties then we have to re-package our applciaton makin it tight coupling , whihc is not recommended .
+
+ to externalize properties from the application , we can use cloud config server
+
+
+ we will store all the yml or properties file in any specific github repo , which wi;ll be connected to config server app and config server app will connected to all the api whose yml file are available in github repo.
+
+ by using this , we are decoupling our application code and making it loosely coupled , as we do not need to deploy our application again and again. if any changes made in properties file then we can deploy it without re-deploying our application.
+
+ eg : DB Properties
+     SMTP Properties
+     Kafka Properties
+     Messages 
+
+COnfig server app :
+==========================
+
+1) create a git repository and store all the yml or properties file in this repo.
+  Note : we should keep file name as application.
+
+2) create spring starter with below dependecy :
+<dependency>
+    <groupId>org.springframework.cloud</groupId>
+    <artifactId>spring-cloud-config-server</artifactId>
+</dependency>
+
+3) wtite @EnableConfigServer in Application class
+
+4) configure below properties in application.properties file :
+server.port=8888
+management.security.enabled=false
+spring.cloud.config.server.git.uri=https://github.com/ishaanpatel/properties
+spring.cloud.config.server.git.username=ishaanpatel
+spring.cloud.config.server.git.password=Ishaan@123
+spring.cloud.config.server.git.clone-on-start=true
+spring.cloud.config.server.git.uri=https://github.com/ishaanpatel/properties
+spring.cloud.config.server.git.username=ishaanpatel
+spring.cloud.config.server.git.password=Ishaan@123
+spring.cloud.config.server.git.clone-on
+
+
+client application :
+==========================
+
+create boot application with below dependecy :
+ a) web -starter 
+ b) devtools
+ c) cloud -config client
+<dependency>
+    <groupId>org.springframework.cloud</groupId>
+    <artifactId>spring-cloud-starter-config</artifactId>
+</dependency>
+
+create rest controller with req method :
+@RestController
+@refreshScope
+public class WelcomeRestController {
+     @Value("${welcome.message}")
+     private String welcomeMessage;
+     @GetMapping("/welcome")
+     public String getWelcomeMsg(){
+         return welcomeMessage;
+     }
+}
+
+
+3) configure @EnableConfigServer in Application class
+4) configure below properties in application.properties file :
+server.port=9090
+spring.config.import=optional:configserver:http://localhost:8888/
+spring.application.name=welcome  // name from github
+management.security.enabled=false
+
+run : localhost:9090/welcome  -> in the browser
+
+
+
+
+lec : 67
+==================
+
+Circuit Breaker 
+===========================
+
+Circuit Breaker is a design patetrn in microservice.
+Circuit breaker is used to implement fault-tolerance(resillience) system.
+fault tolerance means when main logic is failed to execute then we should execute fallback logic to process client request.
+
+=============
+UseCase 
+==============
+
+get data from redis
+if redis logic is failing then we should get data from db .
+
+Note : if redis logic is failing for 3 requests continously then execute db logic for 30 min.
+after 30 min re-try for redis logic execution if it is working then execute redis logic only .
+if 3 retry execution failed with redis then execute db logic for next 300 mins.
+
+to implement circuit-breaker we should add below dependency in pom.xml file :
+<dependency>
+    <groupId>org.springframework.cloud</groupId>
+    <artifactId>spring-cloud-starter-circuitbreaker-resilience4j</artifactId>
+</dependency>
+
+-> write @EnableHystrix annotation at Application class.
+
+In rest controller :
+
+
+@RestController
+public class DataRestController{
+
+    @GetMapping("/data")
+    @HystricCommand(
+        fallbackMethod = "getDataFromDB",
+        commandProperties = {
+            @HystrixProperty(name = "circuitBreaker.enabled", value = "true"),
+            @HystrixProperty(name = "circuitBreaker.requestVolumeThreshold", value = "3"),
+            @HystrixProperty(name = "circuitBreaker.sleepWindowInMilliseconds", value = "10000"),
+           
+        }
+    )
+    public String getDataFromRedis(){
+        sout("**getDataFromRedis() method called **");
+        if(new Random().nextInt(10) <= 10){
+            throw new RuntimeException("redis logic failed,server down");
+        }
+        return "data from redis";
+    }
+
+    public String getDataFromDB(){
+        sout("**getDataFromDB() method called **");
+        return "data from db";
+    }
+}
+
+
+lec : 68
+==================
+
+How to secure REST API using spring boot (security)
+===============================================
+
+to protect our application and applciaton data , we need to implement security
+spring security concept can be used to secure our web application.
+
+To secure our spring boot application we need to add below dependency in pom.xml file :
+<dependency>
+    <groupId>org.springframework.boot</groupId>
+    <artifactId>spring-boot-starter-security</artifactId>
+</dependency>
+
+Note : when we add this dependency , by default our application will be secured with basic authentication.
+
+: username : user 
+ password : copy from console
+
+to access secured RestAPI from postman , we need  set auth values in postman to send request.
+
+Auth : Basic Auth
+username : user
+password : copy from console
+
+
+==========================
+How to override spring security default credentials
+===========================
+
+in application.properties file :
+spring.security.user.name=Isha
+spring.security.user.password=1234
+
+===========================
+
+How to secure specific url pattern
+==================================
+
+when we add 'security -starter ' in pom.xml then it will apply security filter for all the HTTP methpds of our application.
+but in realtiy we need to secure only few methods not all.
+
+for eg : /login-page : security not required
+        /transfer : security required
+        /balance : security required
+        /about us : security not required
+in the rest controller :
+@RestController
+public class BankRestControlelr {
+   @GetMapping("/transfer")
+    public String transfer() {
+        return "transfer successful";
+    }
+
+    @GetMapping("/login")
+    public String login() {
+        return "login successful";
+    }
+
+    @GetMapping("/logout")
+    public String logout() {
+        return "logout successful";
+    }
+
+    @GetMapping("/contact")
+    public String getCOntactInfo() {
+        return "contact us ::  successful";
+    }
+
+}
+
+Now to make it secured(for some req):
+Create Security configure class 
+
+package com.isha.springSecurity.config;
+
+import org.springframework.context.annotation.Bean;
+import org.springframework.context.annotation.Configuration;
+import org.springframework.security.config.Customizer;
+import org.springframework.security.config.annotation.web.builders.HttpSecurity;
+import org.springframework.security.config.annotation.web.configuration.EnableWebSecurity;
+import org.springframework.security.web.SecurityFilterChain;
+
+@Configuration
+@EnableWebSecurity
+public class SecurityConfiguer {
+
+    @Bean
+    public SecurityFilterChain securityFilter(HttpSecurity http) throws Exception {
+        //logic to customize the security
+
+        http
+                .authorizeHttpRequests(req -> req
+                        .requestMatchers("/transfer").permitAll()
+                        .anyRequest().authenticated()
+                )
+                .formLogin(Customizer.withDefaults());  // ← NEW way
+
+        return http.build();
+    }
+
+}
+
+lec : 70 
+=============================
+
+OAuth 2.0
+==========================
+
+1) create spring boot application
+2) add below dependency in pom.xml file :
+<dependency>
+    <groupId>org.springframework.boot</groupId>
+    <artifactId>spring-boot-starter-oauth2-client</artifactId>
+</dependency>
+<dependency>
+    <groupId>org.springframework.boot</groupId>
+    <artifactId>spring-boot-starter-security</artifactId>
+</dependency>
+
+2) Create OAuth app in github.com
+    Login -> Settings -> Developer setting -> OAuth App -> create app -> copy client ID and client secret key
+
+3) configure below properties in application.properties file :
+spring.security.oauth2.client.registration.github.client-id=Ov23lii0a4otvjYyuWZW
+spring.security.oauth2.client.registration.github.client-secret=7c97393d8a15e1a5921e8902ece643180314ee0f
+
+4) Create rest Controller with method
+
+@RestController
+public class OAuthController {
+    @GetMapping("/oauth")
+    public String getOauthInfo(){
+        return "oauth info";
+    }
+}
+when run it will redirect to github 
+
+lec : 71
+===================
+
+Spring with JWT
+===================
+
+JWT stands for JSON web Tokens
+JWT are an open , industry standard RFC 7519 method for representing claims securely between two parties.
+
+JWT official website : https://jwt.io/
+
+JWT contains below 3 parts:
+
+1) Header
+2) Payload
+3) Signature
+
+
+1) Header : contains type of token
+2) Payload : contains claims
+3) Signature : contains secret key to verify token.
+
+it is used for token based request processing and authentication.
+
+In the rest api , token and business method will be available in request header.
+but for client , only token will be available in request header. once it will be verified then it response it will get business method.
+
+Used for security purpose (secure our rest API).
+
+
+
+
+
+
+
+lec : 73
+===================
+Spring boot with Redis cache Integration
+===================
+
+introduction
+======================
+
+Every application will interact with db to store and retrieve data.
+In DB we will maintain datat in tables(Rows and col)
+DB tables are divided into 2 types :
+1) Transactional tables
+2) Non-transactional tables
+
+If our application is performing INSERT/UPDATE/DELETE operation then it will be transactional table.
+If our application is performing SELECT operation then it will be non-transactional table.
+
+Some data we will take from db and some from cache .
+if our data is static data , then we can take that data from cache(store and retrieve data in faster manner)-temporary data
+
+eg : 
+ when student register , then our application will insert detail into student_dtl table(transactional).
+
+ when studnet open 'Register for demo' pop up it will display country name with country code to enter mobile no , here our applciaton will read data from country master table(non-transactional) and display it.
+
+ if we retrieve countries data from table for multiple time also the data will be same and unnecessary to retrieve data from db again and again. which will reduce performance.
+
+ when we have this kind of scenarios then its better to go to cache memory
+
+ static tales data we should retieve only one time and store into cache memory.
+
+ when our application needs that static data then we can retrieve it from cache memory.
+ Cache will be created in JVM and our applciaton is also running in same JVM hence retirveal will be faster whweas db calls are costly 
+
+ ==============
+ what is cache
+ ================
+
+ cache is a memory which is used to store data into k-v format.
+ using cache , we can reduce no. of db calls and improve performance of appication.
+
+ if we want to use cache in one application then will go for local cache , means implement within our application.
+
+ if we want to use cache in multiple application then will go for distributed cache(global cache) , means implement in multiple application.
+
+What is Redis 
+=================
+
+Redis is an open source , in-memory data structure store , used as a distributed cache and message broker.
+Redis is also a key-value database.
+Multiple application can connect to redi cache to access data
+
+Redis environment setup
+======================
+
+Step 1: Enable WSL
+
+Open PowerShell as Administrator:
+
+wsl --install
+
+
+Restart PC.
+
+It will install Ubuntu automatically.
+
+Step 2: Open Ubuntu
+
+Open Ubuntu from Start Menu.
+
+Step 3: Install Redis
+
+Run these commands:
+
+sudo apt update
+sudo apt install redis-server -y
+
+Step 4: Start Redis server
+sudo service redis-server start
+
+
+Check status:
+
+sudo service redis-server status
+
+
+Open Redis CLI:
+
+redis-cli
+
+
+Test:
+
+ping
+
+
+If it returns PONG, Redis is running.
+
+Redis port no : 6379
+
+
+Step 5: Configure Redis in Spring Boot
+============================
+
+create spring boot application with below dependecy:
+  1) spring-boot-starter-web
+  2) spring-boot-starter-redis
+  3) project lombok
+  4) devtools
+  5) swagger and swagger -ui
+
+2) configure jedisConfigureFactory bean with redis 
+
+
+springboot app -> Redis Server(6379)
+
+Inside springboot app :
+jedis ConnFactory -> redisTemplate ->HashOps
+  controller -> service -> redisTemplate -> HashOps(put , delte ,get)
+
+JedisFactory is now deprecated , use lettuce instead of jedisFactory.
+
+//this is my redisconfig
+package com.isha.config;
+
+
+import com.isha.model.User;
+import org.springframework.context.annotation.Bean;
+import org.springframework.context.annotation.Configuration;
+import org.springframework.data.redis.connection.RedisConnectionFactory;
+
+import org.springframework.data.redis.connection.lettuce.LettuceConnectionFactory;
+import org.springframework.data.redis.core.RedisTemplate;
+
+@Configuration
+public class RedisConfig {
+    @Bean
+    public RedisConnectionFactory redisConnectionFactory() {
+        return new LettuceConnectionFactory();
+    }
+
+    @Bean
+    public RedisTemplate<String, User> redisTemplate() {
+        RedisTemplate<String, User> template = new RedisTemplate<>();
+        template.setConnectionFactory(redisConnectionFactory());
+        return template;
+    }
+
+}
+
+Use serializable in entity class
+package com.isha.model;
+
+import lombok.Data;
+
+import java.io.Serializable;
+
+@Data
+public class User implements Serializable {
+    private static final long serialVersionUID = 1L;
+    private Integer id;
+    private String name;
+    private String email;
+
+}
+
+
+controller:
+package com.isha.controller;
+
+import com.isha.model.User;
+import com.isha.service.UserService;
+import org.springframework.stereotype.Controller;
+import org.springframework.web.bind.annotation.*;
+
+import java.util.Collection;
+import java.util.List;
+
+@RestController
+public class UserController {
+    private UserService userService;
+
+    public UserController(UserService userService) {
+        this.userService = userService;
+    }
+
+    @PostMapping("/add")
+    public String add(@RequestBody User user){
+        return userService.addUser(user);
+    }
+
+    @GetMapping("/user/{userId}")
+    public User getUser(@PathVariable Integer userId){
+        return userService.getUser(userId);
+    }
+    @GetMapping("/users")
+    public Collection<User> getAllUsers(){
+        return userService.getAllUsers();
+    }
+}
+
+
+
+swervice :
+
+package com.isha.service;
+
+import com.isha.model.User;
+import org.springframework.data.redis.core.HashOperations;
+import org.springframework.data.redis.core.RedisTemplate;
+import org.springframework.stereotype.Service;
+
+import java.util.Collection;
+import java.util.List;
+import java.util.Map;
+
+@Service
+public class UserService {
+    HashOperations<String, Integer, User> opsForHash = null;
+    public UserService(RedisTemplate<String, User> redisTemplate){
+        this.opsForHash= redisTemplate.opsForHash();
+    }
+
+    public String addUser(User user){
+        opsForHash.put("USERS", user.getId(),user);
+        return "User Added";
+    }
+    public User getUser(Integer id){
+        return opsForHash.get("USERS", id);
+    }
+    public Collection<User> getAllUsers(){
+        Map<Integer,User> entries = opsForHash.entries("USERS");
+        return  entries.values();
+    }
+}
+
+
+lec : 74
+================
+Apache Kafka
+=====================
+
+Message broker :
+when you want some data send from one application to another application
+publisher -> which store data in msg broker 
+subscriber ->which read data from msg broker and process it
+
+Apche kafka is a distributed streaming platform, used to process real time data feeds with high throughput and low latency.
+   eg : flights data , sensors data , stocks data , social media data........
+it works based on publisher and subscriber model.
+
+Kafka terminology :
+===================
+Zookeper : deprecated
+kafka server
+kafka topic(group/set of msg) -queue which is used to store message which is inside kafka server
+message
+publisher
+subscriber
+
+
+🔷 Apache Kafka - Message Broker 
+Apache Kafka is a distributed event streaming platform designed to handle high-throughput, real-time data feeds.
+It allows different applications or microservices to communicate asynchronously using messages (events).
+
+
+🔄 Core Kafka Concepts
+| Concept                | Description                                                                                                    |
+| ---------------------- | -------------------------------------------------------------------------------------------------------------- |
+| **Producer**           | Publishes messages (events) to a Kafka topic.                                                                  |
+| **Subscriber**           | Subscribes to a topic and processes messages.                                                                | 
+| **Topic**              | A named **category or channel** where records (messages) are stored and published.                             |
+| **Partition**          | Each topic is divided into partitions for scalability and parallel processing.                                 |
+| **Offset**             | A unique ID for each message in a partition — helps track consumer progress.                                   |
+| **Broker**             | A Kafka server that stores messages and handles client requests.                                               |
+| **Cluster**            | A group of brokers working together for scalability and fault tolerance.                                       |
+| **Consumer Group**     | A group of consumers that share the workload — each message is processed by only one consumer in the group.    |
+| **ZooKeeper (Legacy)** | Used for managing Kafka cluster provides runtime environment  (replaced by Kafka’s internal Raft quorum ). |
+
+
+🔄 How Kafka Works (Flow)
+➤ Producer sends a message to a topic.
+➤ The topic is divided into partitions stored across brokers.
+➤ Subscribers  (in groups) subscribe to the topic.
+
+➤ Kafka ensures:
+    ✔️ Each partition’s messages are ordered.
+    ✔️ Each message is delivered at least once to a consumer group.
+    ✔️ High availability using replication.
+
+🔄 Why Kafka is Used in Microservices / Spring Boot
+| Reason                         | Explanation                                                                                |
+| ------------------------------ | ------------------------------------------------------------------------------------------ |
+| **Decoupling Services**        | Producers and consumers don’t need to know each other — they communicate via topics.       |
+| **Asynchronous Communication** | Services don’t block each other; producers send messages without waiting for consumers.    |
+| **Scalability**                | Kafka can handle millions of messages per second using partitioning.                       |
+| **Fault Tolerance**            | Kafka replicates data across brokers — no message loss if a node fails.                    |
+| **Replay Capability**          | Consumers can reprocess data from any offset — useful for debugging or rebuilding systems. |
+| **Event-Driven Architecture**  | Microservices communicate through events instead of direct REST calls.                     |
+
+🔄 Kafka Architecture Diagram (Conceptually)
+ ┌───────────────┐      ┌───────────────┐
+ │   Producer 1  │ ---> │               │
+ │   Producer 2  │ ---> │   Kafka Topic │
+ └───────────────┘      │  (with N partitions)
+                        └───────────────┘
+                              ↓
+                       ┌───────────────┐
+                       │ Consumer App1 │  (Group A)
+                       │ Consumer App2 │  (Group B)
+                       └───────────────┘
+
+🔄 Kafka Integration with Spring Boot
+
+Spring Boot integrates Kafka using Spring for Apache Kafka (spring-kafka dependency).
+
+1️⃣ Add Maven Dependency
+<dependency>
+    <groupId>org.springframework.kafka</groupId>
+    <artifactId>spring-kafka</artifactId>
+</dependency>
+
+2️⃣ Add Kafka Configuration in application.yml
+spring:
+  kafka:
+    bootstrap-servers: localhost:9092
+    producer:
+      key-serializer: org.apache.kafka.common.serialization.StringSerializer
+      value-serializer: org.apache.kafka.common.serialization.StringSerializer
+    consumer:
+      group-id: myGroup
+      key-deserializer: org.apache.kafka.common.serialization.StringDeserializer
+      value-deserializer: org.apache.kafka.common.serialization.StringDeserializer
+
+
+3️⃣ Create Producer Service
+@Service
+public class KafkaProducer {
+
+    @Autowired
+    private KafkaTemplate<String, String> kafkaTemplate;
+
+    private static final String TOPIC = "test_topic";
+
+    public void sendMessage(String message) {
+        kafkaTemplate.send(TOPIC, message);
+        System.out.println("Produced message: " + message);
+    }
+}
+
+4️⃣ Create Consumer Listener
+@Service
+public class KafkaConsumer {
+
+    @KafkaListener(topics = "test_topic", groupId = "myGroup")
+    public void consume(String message) {
+        System.out.println("Consumed message: " + message);
+    }
+}
+
+
+5️⃣ Kafka Controller (for testing)
+@RestController
+@RequestMapping("/kafka")
+public class KafkaController {
+
+    @Autowired
+    private KafkaProducer producer;
+
+    @GetMapping("/publish/{message}")
+    public String sendMessage(@PathVariable String message) {
+        producer.sendMessage(message);
+        return "Message sent successfully!";
+    }
+}
+
+🔄 Architecture Visualization
+🔗 Same app (local use)
+ ┌──────────────────────┐
+ │   Spring Boot App    │
+ │  ┌──────────────┐    │
+ │  │  Producer    │───┼────▶  [ Kafka Broker ]  ◀───┼───│  Consumer Listener │
+ │  └──────────────┘    │
+ └──────────────────────┘
+
+
+Here, both connect to the same broker but serve different purposes.
+
+🔗 Different microservices
+ ┌──────────────────────┐      ┌──────────────────────┐
+ │  Order Service       │      │  Payment Service     │
+ │  ┌──────────────┐    │      │  ┌──────────────┐    │
+ │  │  Producer    │────|──▶  │  │  Consumer     │    │
+ │  └──────────────┘    │      │  └──────────────┘    │
+ └──────────────────────┘      └──────────────────────┘
+              ▲
+              │
+        [ Kafka Broker ]
+        
+
+🔄 Advanced Kafka Concepts
+| Concept                          | Description                                                                         |
+| -------------------------------- | ----------------------------------------------------------------------------------- |
+| **Retention Policy**             | Kafka keeps messages for a configurable time (e.g., 7 days) even after consumption. |
+| **Replication Factor**           | Ensures high availability — each partition’s data is replicated across brokers.     |
+| **Acks (Acknowledgments)**       | Controls reliability — `acks=0`, `acks=1`, or `acks=all`.                           |
+| **Idempotent Producer**          | Ensures no duplicate messages when retries happen.                                  |
+| **Transactional Messaging**      | Ensures atomicity across multiple Kafka operations.                                 |
+| **Exactly-Once Semantics (EOS)** | Prevents duplicate processing in consumers.                                         |
+| **Kafka Streams API**            | For stream processing — transform, aggregate, and process messages in real-time.    |
+| **Schema Registry (Avro/JSON)**  | Manages schemas for structured messages.                                            |
+| **Offset Management**            | Consumer offset can be auto-committed or manually managed.                          |
+
+🔄 Real-World Use Cases
+| Use Case                       | Example                                           |
+| ------------------------------ | ------------------------------------------------- |
+| **Log aggregation**            | Collecting logs from multiple servers.            |
+| **Event sourcing**             | Tracking all state changes in microservices.      |
+| **Stream processing**          | Fraud detection, metrics monitoring.              |
+| **Asynchronous communication** | Between order, payment, and inventory services.   |
+| **Analytics pipelines**        | Real-time data ingestion into Spark/Flink/Hadoop. |
+
+
+lec : 76
+====================
+
+Spring Batch 
+=================
+
+spring batch is a lightweight , comprehensive batch frameowrk designed to enable the development of robust batch application
+
+batch application : application whihc process bullk of records 
+eg : sending monthly salary to all employee
+     genrerating money payslips
+     sending greeting to multiple customer
+     sending notices on daily /weekly / yearly basis
+     sending bulk sms to multiple customer
+     sending bulk email to multiple customer
+     sending bulk notification to multiple customer
+
+
+csv file -> db -> csv file
+
+spring batch terminology:
+================================
+
+job Launcher
+    |
+   \ /
+job
+    |
+   \ /
+step
+    |
+   \ /
+itemReader -> read data in source
+itemProcessor -> process data
+itemWriter -> write data in target
+itemProcessor
+itemWriter
+job Repository -> store above Composition
+
+
+Spring boot with batch example
+============================
+
+requirement : Read customer data from csv file and store it in database
+
+use Spring batch dependecy.
+keep file.csv in resource folder
+and in properties all the requiremtn to store in mysql 
+application.properties :
+srping.datasource.url=jdbc:mysql://localhost:3306/batch
+spring.datasource.username=root
+spring.datasource.password=root
+spring.datasource.driver-class-name=com.mysql.cj.jdbc.Driver
+spring.jpa.hibernate.ddl-auto=update
+spring.jpa.show-sql=true
+sprinh.batch.jdbc.initialize-schema=always
+
+create entity class and repository interface
+
+@Entity
+class Customer {
+    
+    @Id
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
+    private Long id;
+    private String name;
+    private String email;
+    private String phone;
+}
+
+package com.isha.batch;
+
+import com.isha.model.Customer;
+import com.isha.repository.CustomerRepository;
+import org.springframework.batch.core.Job;
+import org.springframework.batch.core.Step;
+import org.springframework.batch.core.configuration.annotation.EnableBatchProcessing;
+import org.springframework.batch.core.configuration.annotation.JobBuilderFactory;
+import org.springframework.batch.core.configuration.annotation.StepBuilderFactory;
+
+import org.springframework.batch.item.ItemProcessor;
+import org.springframework.batch.item.database.JpaItemWriter;
+
+import org.springframework.batch.item.file.FlatFileItemReader;
+import org.springframework.batch.item.file.builder.FlatFileItemReaderBuilder;
+
+import org.springframework.context.annotation.Bean;
+import org.springframework.context.annotation.Configuration;
+import org.springframework.core.io.ClassPathResource;
+
+import javax.persistence.EntityManagerFactory;
+
+@Configuration
+@EnableBatchProcessing
+public class CsvBatchConfig {
+
+    @Bean
+    public FlatFileItemReader<Customer> customerItemReader() {
+        return new FlatFileItemReaderBuilder<Customer>()
+                .name("customerItemReader")
+                .resource(new ClassPathResource("customer.csv"))
+                .delimited()
+                .names("name", "email", "phone")
+                .targetType(Customer.class)
+                .build();
+    }
+
+    // -----------------------------
+    // PROCESSOR
+    // -----------------------------
+    @Bean
+    public ItemProcessor<Customer, Customer> customerItemProcessor() {
+        return customer -> {
+            // Example: convert name to uppercase
+            customer.setName(customer.getName().toUpperCase());
+            return customer;
+        };
+    }
+
+    // -----------------------------
+    // WRITER (using JPA repository)
+    // -----------------------------
+    @Bean
+    public JpaItemWriter<Customer> customerItemWriter(EntityManagerFactory emf) {
+        JpaItemWriter<Customer> writer = new JpaItemWriter<>();
+        writer.setEntityManagerFactory(emf);
+        return writer;
+    }
+
+    // -----------------------------
+    // STEP
+    // -----------------------------
+    @Bean
+    public Step csvStep(
+            StepBuilderFactory stepBuilderFactory,
+            FlatFileItemReader<Customer> reader,
+            ItemProcessor<Customer, Customer> processor,
+            JpaItemWriter<Customer> writer
+    ) {
+        return stepBuilderFactory.get("csvStep")
+                .<Customer, Customer>chunk(10) // read 10 rows at a time
+                .reader(reader)
+                .processor(processor)
+                .writer(writer)
+                .build();
+    }
+
+    // -----------------------------
+    // JOB
+    // -----------------------------
+    @Bean
+    public Job csvJob(
+            JobBuilderFactory jobBuilderFactory,
+            Step csvStep
+    ) {
+        return jobBuilderFactory.get("csvJob")
+                .start(csvStep)
+                .build();
+    }
+}
+
+
+rest controller :
+==================
+package com.isha.controller;
+
+import org.springframework.batch.core.Job;
+import org.springframework.batch.core.JobExecution;
+import org.springframework.batch.core.JobParameters;
+import org.springframework.batch.core.JobParametersBuilder;
+
+import org.springframework.batch.core.launch.JobLauncher;
+import org.springframework.beans.factory.annotation.Autowired;
+
+import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.RestController;
+
+@RestController
+public class BatchController {
+
+    @Autowired
+    private JobLauncher jobLauncher;
+
+    @Autowired
+    private Job csvJob;
+
+    @GetMapping("/run-csv-job")
+    public String runCsvJob() {
+        try {
+            // Job parameter to make each run unique
+            JobParameters params = new JobParametersBuilder()
+                    .addLong("startAt", System.currentTimeMillis())
+                    .toJobParameters();
+
+            JobExecution execution = jobLauncher.run(csvJob, params);
+
+            return "Batch Job Status: " + execution.getStatus();
+
+        } catch (Exception e) {
+            e.printStackTrace();
+            return "Job failed: " + e.getMessage();
+        }
+    }
+}
+
+
+Unit testing :
+
+=================================
+
+
+key bullets : 
+1) every possiblity of code should be tested.
+2)every class should be testes independently 
+     : mocking : dummy object creation
+3) when doing unit testing , spring container is not activated.
+   while integration testing spring container is activated.
+
+====================
+functional code : src/main/java , testing code : src /test/java
+2) function class name : com.isha.controller.BatchController
+3) test class name : com.isha.controller.BatchControllerTest
+
+
+for implementing unit testing :
+
+  add dependecy : spring-boot-starter-test
+
+for mocking :
+   add dependecy : mockito(availble in starter test)
+
+How to execute your testclass:
+   create a test method and annotate it with @Test
+   run the test class using the right runner. 
+
+   suppose I want to test one class : paymentServiceImpl
+   and method is CreateTxn()
+   so I have to create a test class : PaymentServiceImplTest
+   and annotate it with @Test the method name as : testCreateTxn()
+   and run the test class using the right runner.
+
+   @Test
+   public void testCreateTxn() {
+    //arrange data for calling functional method
+       CreateTxnRequest request = new CreateTxnRequest(1000);
+       //Action  call functional method for testing :
+       paymentServiceImpl.createTxn(request);
+       // "assert" verify 
+       log.info("verify"); 
+       
+   }
+
+   Note: regular spring way of object creation is not applicable during unittesting
+         using autowired and component as spring container is not activated.
+
+  since spring is not active , how do we get objetct of functional class ?
+
+   so we should not use new operator instead mpcking is used for object creation(new way) so that mehtod of another class should not be called while  testing. as when functional class helper class(other class method) this is violation of unit testing method.
+
+   to create object :
+
+    @ExtendsWith(MockitoExtension.class)
+    @Mock : for your other dependent class
+    you will get dummy object reference . even if you call methods on mock object mstill method will not be invoked.
+    direct dumy response will be provided.
+    @InjectMock   //for your functional class 
+
+
+
+    in paymentServiceImpl class :
+     there will be some point where we will null value udue to mock (as it create dummy obj only) 
+     for that we will use when -then in the test class. as instead of null we want mock object should retrun txn object.
+     so we need to override the behoviour of mock method
+     CreateTxnRequest createTxnRequest = new CreateTxnRequest();
+     //getting null for this 
+     modelMapper.map(createTxnRequest, Txn.class);
+     
+
+     when is sttaic method  ,return type of when is ongoingStubbing
+     =============
+     when(txnRepo.save(any(Txn.class))).thenReturn(new Txn());
+     //now we can call the method on mock object.
+
+verify /assert
+   ===============
+   After call method , did it work as expected
+   expected with actual.
+   if your expectation and actual result is same then it is successfull.
+   if not then it is failure.
+    
+
+    assertNotNull(txnResponse);
+    assertNotNull(txnResponse.getTxnefreence);
+   
+
+      
+
+
+  
+
